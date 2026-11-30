@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Avisos",
 	"inspector console error": "Errores",
 	"inspector tree retry": "Intentar de nuevo",
-	"inspector net no body": "Sin cuerpo capturado (medio o respuesta vacía)"
+	"inspector net no body": "Sin cuerpo capturado (medio o respuesta vacía)",
+	"revert file": "Revertir archivo",
+	"revert file warning": "¿Descartar los cambios sin guardar y recargar el archivo del disco?",
+	"file reverted": "Archivo revertido",
+	"path copied": "Ruta copiada"
 }

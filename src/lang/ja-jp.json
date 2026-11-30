@@ -2378,5 +2378,9 @@
 	"inspector console warn": "警告",
 	"inspector console error": "エラー",
 	"inspector tree retry": "再試行",
-	"inspector net no body": "本文なし（メディアまたは空のレスポンス）"
+	"inspector net no body": "本文なし（メディアまたは空のレスポンス）",
+	"revert file": "ファイルを元に戻す",
+	"revert file warning": "未保存の変更を破棄してディスクからファイルを再読み込みしますか？",
+	"file reverted": "ファイルを元に戻しました",
+	"path copied": "パスをコピーしました"
 }

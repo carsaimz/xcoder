@@ -2378,5 +2378,9 @@
 	"inspector console warn": "هشدارها",
 	"inspector console error": "خطاها",
 	"inspector tree retry": "دوباره تلاش کن",
-	"inspector net no body": "بدنه‌ای گرفته نشده (رسانه یا پاسخ خالی)"
+	"inspector net no body": "بدنه‌ای گرفته نشده (رسانه یا پاسخ خالی)",
+	"revert file": "بازگرداندن فایل",
+	"revert file warning": "تغییرات ذخیره‌نشده را نادیده بگیرید و فایل را از دیسک دوباره بارگذاری کنید؟",
+	"file reverted": "فایل بازگردانده شد",
+	"path copied": "مسیر کپی شد"
 }

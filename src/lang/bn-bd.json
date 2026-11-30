@@ -2378,5 +2378,9 @@
 	"inspector console warn": "সতর্কতা",
 	"inspector console error": "ত্রুটি",
 	"inspector tree retry": "আবার চেষ্টা করুন",
-	"inspector net no body": "কোনো বডি ধরা হয়নি (মিডিয়া বা খালি প্রতিক্রিয়া)"
+	"inspector net no body": "কোনো বডি ধরা হয়নি (মিডিয়া বা খালি প্রতিক্রিয়া)",
+	"revert file": "ফাইল পুনরুদ্ধার",
+	"revert file warning": "অসংরক্ষিত পরিবর্তন বাতিল করে ডিস্ক থেকে ফাইল পুনরায় লোড করবেন?",
+	"file reverted": "ফাইল পুনরুদ্ধার হয়েছে",
+	"path copied": "পাথ কপি হয়েছে"
 }

@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Cảnh báo",
 	"inspector console error": "Lỗi",
 	"inspector tree retry": "Thử lại",
-	"inspector net no body": "Không có nội dung (phương tiện hoặc phản hồi trống)"
+	"inspector net no body": "Không có nội dung (phương tiện hoặc phản hồi trống)",
+	"revert file": "Hoàn tác tệp",
+	"revert file warning": "Bỏ các thay đổi chưa lưu và tải lại tệp từ đĩa?",
+	"file reverted": "Đã hoàn tác tệp",
+	"path copied": "Đã sao chép đường dẫn"
 }

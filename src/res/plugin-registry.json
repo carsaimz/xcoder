@@ -1174,6 +1174,60 @@
       "downloads": 0,
       "supported_editor": "all",
       "repository": "https://github.com/carsaimz/xcoder-plugins"
+    },
+    {
+      "id": "xcoder.sketch2code",
+      "name": "Sketch2Code",
+      "version": "1.0.0",
+      "description": "Draw a UI sketch on the canvas (rect, ellipse, line, text — full touch, undo) and export clean **responsive HTML + CSS**: percentage-based geometry inside an aspect-ratio container, text shapes become h2/h3/p, labeled rectangles become buttons. Export by copy, insert at the editor cursor or save as .html. No AI, no network — nothing leaves the device.\n\n## Usage\nInstall, then tap the **Sketch2Code** icon in the sidebar (or run `Sketch2Code: open`), pick a viewport and sketch.\n\n## Português\n**Sketch2Code**: desenhe o esboço de uma interface e exporte HTML + CSS responsivo e limpo — sem IA, sem rede, tudo fica no aparelho.",
+      "changelogs": "### 1.0.0\n- Initial release: canvas tools, shape properties, viewport presets, responsive HTML+CSS export (copy / insert / save)",
+      "author": {
+        "name": "Xcoder Team",
+        "github": "carsaimz"
+      },
+      "author_verified": true,
+      "source": "https://raw.githubusercontent.com/carsaimz/xcoder-plugins/main/plugins/sketch2code/plugin.zip",
+      "source_fallback": "https://cdn.jsdelivr.net/gh/carsaimz/xcoder-plugins@main/plugins/sketch2code/plugin.zip",
+      "icon": "https://cdn.jsdelivr.net/gh/carsaimz/xcoder-plugins@main/plugins/sketch2code/icon.png",
+      "keywords": [
+        "sketch",
+        "design",
+        "wireframe",
+        "html",
+        "css",
+        "ui",
+        "responsive",
+        "canvas"
+      ],
+      "downloads": 0,
+      "supported_editor": "all",
+      "repository": "https://github.com/carsaimz/xcoder-plugins"
+    },
+    {
+      "id": "xcoder.icon-studio",
+      "name": "Icon Studio",
+      "version": "1.0.0",
+      "description": "Draw icons on a pixel grid (16–64 viewBox, transparent or solid background) and export clean minimal **SVG**: rectangle, circle, line, polygon (tap points → Finish) and freehand stroke, with fill/stroke controls, undo, a multi-size preview (16/24/48 px) and export by copy, insert at the editor cursor or save as .svg. No AI, no network — nothing leaves the device.\n\n## Usage\nInstall, then tap the **Icon Studio** icon in the sidebar (or run `Icon Studio: open`), draw on the grid and export.\n\n## Português\n**Icon Studio**: desenhe ícones numa grelha e exporte SVG limpo e mínimo — sem IA, sem rede, tudo fica no aparelho.",
+      "changelogs": "### 1.0.0\n- Initial release: grid canvas, shape tools, polygon/freehand, multi-size preview, SVG export (copy / insert / save)",
+      "author": {
+        "name": "Xcoder Team",
+        "github": "carsaimz"
+      },
+      "author_verified": true,
+      "source": "https://raw.githubusercontent.com/carsaimz/xcoder-plugins/main/plugins/icon-studio/plugin.zip",
+      "source_fallback": "https://cdn.jsdelivr.net/gh/carsaimz/xcoder-plugins@main/plugins/icon-studio/plugin.zip",
+      "icon": "https://cdn.jsdelivr.net/gh/carsaimz/xcoder-plugins@main/plugins/icon-studio/icon.png",
+      "keywords": [
+        "svg",
+        "icon",
+        "design",
+        "vector",
+        "drawing",
+        "export"
+      ],
+      "downloads": 0,
+      "supported_editor": "all",
+      "repository": "https://github.com/carsaimz/xcoder-plugins"
     }
   ]
 }

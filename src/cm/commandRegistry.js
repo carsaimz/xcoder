@@ -121,6 +121,7 @@ import {
 } from "cm/lsp/references";
 import { showDocumentSymbols } from "components/symbolsPanel";
 import toast from "components/toast";
+import confirm from "dialogs/confirm";
 import prompt from "dialogs/prompt";
 import emmetExpandAbbreviation from "emmet";
 import actions from "handlers/quickTools";
@@ -279,8 +280,293 @@ registerEmmetCommands();
 registerTaskRunnerCommands();
 registerLspCommands();
 registerLintCommands();
+registerEditorActionsCommands();
 registerCommandsFromKeyBindings();
 rebuildKeymap();
+
+/**
+ * Desktop-editor line/file actions (VS Code parity batch).
+ * Sort lines, case transforms, whitespace cleanup, word wrap toggle,
+ * copy path and revert file — all reachable from the command palette
+ * (labels via "cmd:<name>" lang keys) and bindable in the keybindings
+ * editor.
+ */
+function registerEditorActionsCommands() {
+	/** Applies a text transform to each selected line range. */
+	function mapSelectedLines(view, transform) {
+		const { state } = view;
+		const changes = [];
+		const seen = new Set();
+		for (const range of state.selection.ranges) {
+			const fromLine = state.doc.lineAt(range.from);
+			const toLine = state.doc.lineAt(range.to);
+			for (let n = fromLine.number; n <= toLine.number; n++) {
+				if (seen.has(n)) continue;
+				seen.add(n);
+				const line = state.doc.line(n);
+				const next = transform(line.text);
+				if (next !== line.text) {
+					changes.push({ from: line.from, to: line.to, insert: next });
+				}
+			}
+		}
+		if (!changes.length) return false;
+		view.dispatch({ changes });
+		return true;
+	}
+
+	addCommand({
+		name: "sortLinesAsc",
+		description: "Sort lines ascending",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			const { state } = resolvedView;
+			const range = state.selection.main;
+			const fromLine = state.doc.lineAt(range.from);
+			const toLine = state.doc.lineAt(range.to);
+			const lines = [];
+			for (let n = fromLine.number; n <= toLine.number; n++) {
+				lines.push(state.doc.line(n).text);
+			}
+			if (lines.length < 2) return false;
+			lines.sort((a, b) => a.localeCompare(b));
+			resolvedView.dispatch({
+				changes: {
+					from: fromLine.from,
+					to: toLine.to,
+					insert: lines.join("\n"),
+				},
+			});
+			return true;
+		},
+	});
+	addCommand({
+		name: "sortLinesDesc",
+		description: "Sort lines descending",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			const { state } = resolvedView;
+			const range = state.selection.main;
+			const fromLine = state.doc.lineAt(range.from);
+			const toLine = state.doc.lineAt(range.to);
+			const lines = [];
+			for (let n = fromLine.number; n <= toLine.number; n++) {
+				lines.push(state.doc.line(n).text);
+			}
+			if (lines.length < 2) return false;
+			lines.sort((a, b) => b.localeCompare(a));
+			resolvedView.dispatch({
+				changes: {
+					from: fromLine.from,
+					to: toLine.to,
+					insert: lines.join("\n"),
+				},
+			});
+			return true;
+		},
+	});
+	addCommand({
+		name: "sortLinesCaseInsensitive",
+		description: "Sort lines (case insensitive)",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			const { state } = resolvedView;
+			const range = state.selection.main;
+			const fromLine = state.doc.lineAt(range.from);
+			const toLine = state.doc.lineAt(range.to);
+			const lines = [];
+			for (let n = fromLine.number; n <= toLine.number; n++) {
+				lines.push(state.doc.line(n).text);
+			}
+			if (lines.length < 2) return false;
+			lines.sort((a, b) =>
+				a.localeCompare(b, undefined, { sensitivity: "base" }),
+			);
+			resolvedView.dispatch({
+				changes: {
+					from: fromLine.from,
+					to: toLine.to,
+					insert: lines.join("\n"),
+				},
+			});
+			return true;
+		},
+	});
+	addCommand({
+		name: "reverseLines",
+		description: "Reverse line order",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			const { state } = resolvedView;
+			const range = state.selection.main;
+			const fromLine = state.doc.lineAt(range.from);
+			const toLine = state.doc.lineAt(range.to);
+			const lines = [];
+			for (let n = fromLine.number; n <= toLine.number; n++) {
+				lines.push(state.doc.line(n).text);
+			}
+			if (lines.length < 2) return false;
+			resolvedView.dispatch({
+				changes: {
+					from: fromLine.from,
+					to: toLine.to,
+					insert: lines.reverse().join("\n"),
+				},
+			});
+			return true;
+		},
+	});
+	addCommand({
+		name: "deleteDuplicateLines",
+		description: "Delete duplicate lines",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			const { state } = resolvedView;
+			const range = state.selection.main;
+			const fromLine = state.doc.lineAt(range.from);
+			const toLine = state.doc.lineAt(range.to);
+			const seen = new Set();
+			const kept = [];
+			let removed = 0;
+			for (let n = fromLine.number; n <= toLine.number; n++) {
+				const text = state.doc.line(n).text;
+				if (seen.has(text)) {
+					removed++;
+					continue;
+				}
+				seen.add(text);
+				kept.push(text);
+			}
+			if (!removed) return false;
+			resolvedView.dispatch({
+				changes: {
+					from: fromLine.from,
+					to: toLine.to,
+					insert: kept.join("\n"),
+				},
+			});
+			return true;
+		},
+	});
+	addCommand({
+		name: "transformUppercase",
+		description: "Transform to uppercase",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			return mapSelectedLines(resolvedView, (text) => text.toUpperCase());
+		},
+	});
+	addCommand({
+		name: "transformLowercase",
+		description: "Transform to lowercase",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			return mapSelectedLines(resolvedView, (text) => text.toLowerCase());
+		},
+	});
+	addCommand({
+		name: "trimTrailingWhitespace",
+		description: "Trim trailing whitespace",
+		readOnly: false,
+		requiresView: true,
+		run(view) {
+			const resolvedView = resolveView(view);
+			if (!resolvedView) return false;
+			const { state } = resolvedView;
+			const changes = [];
+			// whole document when the selection is empty (VS Code behavior),
+			// otherwise only the selected lines
+			const empty = state.selection.main.empty;
+			const first = empty
+				? 1
+				: state.doc.lineAt(state.selection.main.from).number;
+			const last = empty
+				? state.doc.lines
+				: state.doc.lineAt(state.selection.main.to).number;
+			for (let n = first; n <= last; n++) {
+				const line = state.doc.line(n);
+				const stripped = line.text.replace(/[ \t]+$/, "");
+				if (stripped !== line.text) {
+					changes.push({ from: line.from, to: line.to, insert: stripped });
+				}
+			}
+			if (!changes.length) return false;
+			resolvedView.dispatch({ changes });
+			return true;
+		},
+	});
+	addCommand({
+		name: "toggleWordWrap",
+		description: "Toggle word wrap",
+		readOnly: true,
+		requiresView: false,
+		run() {
+			const next = !settings.value.textWrap;
+			settings.update({ textWrap: next }, false);
+			toast(
+				(window.strings?.["word wrap"] || "Word wrap") +
+					": " +
+					(next ? window.strings?.on || "on" : window.strings?.off || "off"),
+			);
+			return true;
+		},
+	});
+	addCommand({
+		name: "copyActivePath",
+		description: "Copy file path",
+		readOnly: true,
+		requiresView: false,
+		run() {
+			const file = editorManager?.activeFile;
+			if (!file?.uri) return false;
+			cordova.plugins.clipboard.copy(Url.parse(file.uri).pathname || file.uri);
+			toast(window.strings?.["path copied"] || "Path copied");
+			return true;
+		},
+	});
+	addCommand({
+		name: "revertActiveFile",
+		description: "Revert file (discard unsaved changes)",
+		readOnly: false,
+		requiresView: false,
+		async run() {
+			const file = editorManager?.activeFile;
+			if (file?.type !== "editor" || !file?.uri || file.readOnly) return false;
+			const ok = await confirm(
+				window.strings?.["revert file"] || "Revert file",
+				window.strings?.["revert file warning"] ||
+					"Discard unsaved changes and reload the file from disk?",
+			);
+			if (!ok) return true;
+			const diskText = await fsOperation(file.uri).readFile(file.encoding);
+			file.session.setValue(String(diskText));
+			file.isUnsaved = false;
+			toast(window.strings?.["file reverted"] || "File reverted");
+			return true;
+		},
+	});
+}
 
 function registerCoreCommands() {
 	addCommand({

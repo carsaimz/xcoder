@@ -2361,5 +2361,20 @@
 	"inspector console warn": "Avisos",
 	"inspector console error": "Erros",
 	"inspector tree retry": "Tentar de novo",
-	"inspector net no body": "Sem corpo capturado (mídia ou resposta vazia)"
+	"inspector net no body": "Sem corpo capturado (mídia ou resposta vazia)",
+	"revert file": "Reverter ficheiro",
+	"revert file warning": "Descartar as alterações não guardadas e recarregar o ficheiro do disco?",
+	"file reverted": "Ficheiro revertido",
+	"path copied": "Caminho copiado",
+	"cmd:sortLinesAsc": "Ordenar linhas em ordem crescente",
+	"cmd:sortLinesDesc": "Ordenar linhas em ordem decrescente",
+	"cmd:sortLinesCaseInsensitive": "Ordenar linhas (sem diferenciar maiúsculas)",
+	"cmd:reverseLines": "Inverter a ordem das linhas",
+	"cmd:deleteDuplicateLines": "Eliminar linhas duplicadas",
+	"cmd:transformUppercase": "Converter em maiúsculas",
+	"cmd:transformLowercase": "Converter em minúsculas",
+	"cmd:trimTrailingWhitespace": "Remover espaços no fim das linhas",
+	"cmd:toggleWordWrap": "Alternar quebra de linha",
+	"cmd:copyActivePath": "Copiar caminho do ficheiro",
+	"cmd:revertActiveFile": "Reverter ficheiro"
 }

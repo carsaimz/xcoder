@@ -2378,5 +2378,9 @@
 	"inspector console warn": "警告",
 	"inspector console error": "錯誤",
 	"inspector tree retry": "重試",
-	"inspector net no body": "未擷取內文（媒體或空回應）"
+	"inspector net no body": "未擷取內文（媒體或空回應）",
+	"revert file": "還原檔案",
+	"revert file warning": "放棄未儲存的變更並從磁碟重新載入檔案？",
+	"file reverted": "檔案已還原",
+	"path copied": "路徑已複製"
 }

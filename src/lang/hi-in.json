@@ -2378,5 +2378,9 @@
 	"inspector console warn": "चेतावनियाँ",
 	"inspector console error": "त्रुटियाँ",
 	"inspector tree retry": "फिर से प्रयास करें",
-	"inspector net no body": "कोई मुख्य भाग कैप्चर नहीं हुआ (मीडिया या खाली प्रतिक्रिया)"
+	"inspector net no body": "कोई मुख्य भाग कैप्चर नहीं हुआ (मीडिया या खाली प्रतिक्रिया)",
+	"revert file": "फ़ाइल वापस लाएँ",
+	"revert file warning": "सहेजे न गए परिवर्तनों को छोड़कर फ़ाइल को डिस्क से दोबारा लोड करें?",
+	"file reverted": "फ़ाइल वापस आ गई",
+	"path copied": "पाथ कॉपी हो गया"
 }

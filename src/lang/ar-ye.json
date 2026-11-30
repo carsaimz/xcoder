@@ -2378,5 +2378,9 @@
 	"inspector console warn": "تحذيرات",
 	"inspector console error": "أخطاء",
 	"inspector tree retry": "حاول مجدداً",
-	"inspector net no body": "لا يوجد محتوى ملتقط (وسائط أو استجابة فارغة)"
+	"inspector net no body": "لا يوجد محتوى ملتقط (وسائط أو استجابة فارغة)",
+	"revert file": "استعادة الملف",
+	"revert file warning": "تجاهل التغييرات غير المحفوظة وإعادة تحميل الملف من القرص؟",
+	"file reverted": "تمت استعادة الملف",
+	"path copied": "تم نسخ المسار"
 }

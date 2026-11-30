@@ -23,17 +23,26 @@ let depsLoaders;
  * @param {string} name
  * @param {string} purchaseToken
  * @param {boolean} isDependency
+ * @param {{silent?: boolean, hotReload?: boolean}} [opts] silent installs
+ *  (marketplace auto-update) skip the loader dialog and dependency
+ *  prompts; hotReload=false updates the files without re-running the
+ *  plugin (used for plugins the user disabled).
  */
 export default async function installPlugin(
 	id,
 	name,
 	purchaseToken,
 	isDependency,
+	opts = {},
 ) {
-	if (!isDependency) {
+	const silent = !!opts.silent;
+	const hotReload = opts.hotReload !== false;
+	if (!isDependency && !silent) {
 		loaderDialog = loader.create(name || "Plugin", strings.installing, {
 			timeout: 6000,
 		});
+	}
+	if (!isDependency) {
 		depsLoaders = [];
 	}
 
@@ -79,7 +88,7 @@ export default async function installPlugin(
 	}
 
 	try {
-		if (!isDependency) loaderDialog.show();
+		if (!isDependency && !silent) loaderDialog.show();
 
 		let plugin;
 		try {
@@ -148,7 +157,7 @@ export default async function installPlugin(
 				throw new Error(strings["invalid plugin"]);
 			}
 
-			if (!isDependency && pluginJson.dependencies) {
+			if (!isDependency && pluginJson.dependencies && !silent) {
 				const manifests = await resolveDepsManifest(pluginJson.dependencies);
 
 				let titleText;
@@ -253,21 +262,25 @@ export default async function installPlugin(
 			// Emit a non-blocking warning if any unsafe entries were skipped
 			if (!isDependency && ignoredUnsafeEntries.size) {
 				const sample = Array.from(ignoredUnsafeEntries).slice(0, 3).join(", ");
-				loaderDialog.setMessage(
-					`Skipped ${ignoredUnsafeEntries.size} unsafe archive entr${
-						ignoredUnsafeEntries.size === 1 ? "y" : "ies"
-					} (e.g., ${sample})`,
-				);
+				if (loaderDialog) {
+					loaderDialog.setMessage(
+						`Skipped ${ignoredUnsafeEntries.size} unsafe archive entr${
+							ignoredUnsafeEntries.size === 1 ? "y" : "ies"
+						} (e.g., ${sample})`,
+					);
+				}
 				console.warn(
 					"Plugin installer: skipped unsafe absolute paths in archive:",
 					Array.from(ignoredUnsafeEntries),
 				);
 			}
 
-			if (isDependency) {
-				depsLoaders.push(async () => {
-					await loadPluginWithTimeout(id, true);
-				});
+			if (isDependency || !hotReload) {
+				if (isDependency) {
+					depsLoaders.push(async () => {
+						await loadPluginWithTimeout(id, true);
+					});
+				}
 			} else {
 				for (const loader of depsLoaders) {
 					await loader();
@@ -292,7 +305,7 @@ export default async function installPlugin(
 		}
 		throw err;
 	} finally {
-		if (!isDependency) {
+		if (!isDependency && !silent) {
 			loaderDialog.destroy();
 		}
 	}
@@ -442,12 +455,17 @@ async function resolveDepsManifest(deps) {
  * @returns {Promise<ArrayBuffer>}
  */
 function downloadPlugin(url, loaderDialog) {
+	const progress = (text) => {
+		try {
+			loaderDialog?.setMessage(text);
+		} catch {
+			/* silent installs have no dialog */
+		}
+	};
 	if (url.startsWith("file:") || url.startsWith("content:")) {
 		// Use fsOperation for local files
 		return fsOperation(url).readFile(undefined, (loaded, total) => {
-			loaderDialog.setMessage(
-				`${strings.loading} ${((loaded / total) * 100).toFixed(2)}%`,
-			);
+			progress(`${strings.loading} ${((loaded / total) * 100).toFixed(2)}%`);
 		});
 	}
 	// cordova http plugin for others (native transport, no CORS limits),
@@ -462,7 +480,7 @@ function downloadPlugin(url, loaderDialog) {
 			},
 			(response) => {
 				resolve(response.data);
-				loaderDialog.setMessage(`${strings.loading} 100%`);
+				progress(`${strings.loading} 100%`);
 			},
 			(error) => {
 				reject(error);

@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Warnungen",
 	"inspector console error": "Fehler",
 	"inspector tree retry": "Erneut versuchen",
-	"inspector net no body": "Kein erfasster Körper (Medium oder leere Antwort)"
+	"inspector net no body": "Kein erfasster Körper (Medium oder leere Antwort)",
+	"revert file": "Datei zurücksetzen",
+	"revert file warning": "Nicht gespeicherte Änderungen verwerfen und die Datei vom Datenträger neu laden?",
+	"file reverted": "Datei zurückgesetzt",
+	"path copied": "Pfad kopiert"
 }

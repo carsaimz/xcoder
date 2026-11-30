@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Попередження",
 	"inspector console error": "Помилки",
 	"inspector tree retry": "Спробувати ще",
-	"inspector net no body": "Тіло не захоплено (медіа або порожня відповідь)"
+	"inspector net no body": "Тіло не захоплено (медіа або порожня відповідь)",
+	"revert file": "Повернути файл",
+	"revert file warning": "Відхилити незбережені зміни та перезавантажити файл з диска?",
+	"file reverted": "Файл повернено",
+	"path copied": "Шлях скопійовано"
 }

@@ -441,11 +441,21 @@ async function onDeviceReady() {
 				window.log("error", error);
 			});
 	}
-	const { default: checkPluginsUpdate } = await import(
-		/* webpackChunkName: "checkPluginsUpdate" */ "lib/checkPluginsUpdate"
+	// Marketplace plugin auto-update: the bundled registry ships with the
+	// app, so plugins that were installed months ago (Inspector stuck on
+	// 1.0.x while 1.3.0 fixed its Elements tab) are refreshed silently at
+	// every boot — no user action, no dialogs. A failure falls back to the
+	// classic "updates available" notification.
+	const { default: autoUpdatePlugins } = await import(
+		/* webpackChunkName: "pluginUpdates" */ "lib/pluginUpdates"
 	);
-	checkPluginsUpdate()
-		.then((updates) => {
+	autoUpdatePlugins()
+		.then(async (updated) => {
+			if (updated.length) return;
+			const { default: checkPluginsUpdate } = await import(
+				/* webpackChunkName: "checkPluginsUpdate" */ "lib/checkPluginsUpdate"
+			);
+			const updates = await checkPluginsUpdate();
 			if (!updates.length) return;
 			xcoder.pushNotification(
 				strings["plugin updates"],

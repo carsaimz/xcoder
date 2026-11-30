@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Peringatan",
 	"inspector console error": "Kesalahan",
 	"inspector tree retry": "Coba lagi",
-	"inspector net no body": "Tidak ada body yang tertangkap (media atau respons kosong)"
+	"inspector net no body": "Tidak ada body yang tertangkap (media atau respons kosong)",
+	"revert file": "Kembalikan berkas",
+	"revert file warning": "Buang perubahan yang belum disimpan dan muat ulang berkas dari disk?",
+	"file reverted": "Berkas dikembalikan",
+	"path copied": "Jalur disalin"
 }

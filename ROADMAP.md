@@ -16,7 +16,19 @@
 > contínua com o upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (CHANGELOG lido por completo até a v1.13.5).
 
-## ✅ Resumo v1.8.24 → v1.8.49
+## ✅ Resumo v1.8.24 → v1.8.50
+
+- **v1.8.50 — plugin updates que chegam de facto + ferramentas de design + lote de comandos de editor:**
+  **causa raiz do Inspector «sempre igual» encontrada** — o
+  «checkPluginsUpdate» devolvia sempre lista vazia, os plugins instalados
+  nunca atualizavam e o utilizador corria a 1.0.x com a 1.3.0 publicada;
+  agora o registry embutido é comparado em cada arranque e os plugins
+  desatualizados são reinstalados em silêncio com hot reload. **Opção
+  selecionada da sidebar invisível** corrigida (::before vs glifo codicon).
+  **Sketch2Code** e **Icon Studio** (novos plugins do marketplace: esboço
+  → HTML/CSS responsivo e grelha → SVG). **Lote de comandos de editor
+  estilo desktop**: sort/reverse/dedup lines, upper/lowercase, trim
+  trailing, word wrap, copy path, revert file.
 
 - **v1.8.49 — crash de arranque morto + Inspector 1.3.0 de vez + nome sem beta:**
   **«S.A.log is not a function» resolvido na raiz** (lib/logger exportava a
@@ -696,8 +708,9 @@ referência.
 
 - [ ] **«Guardar como» fiável** 💡 Acode #1583 — Issue antigo (10💬):
   caminho, conflito de ficheiro existente e codificação corretos.
-- [ ] **Botão «Recarregar» na aba** 💡 Acode #2390 — Reverter o ficheiro
-  para o estado do disco com confirmação quando há alterações não guardadas.
+- [x] **Botão «Recarregar» na aba** 💡 Acode #2390 — **v1.8.50:** comando
+  «Revert file» (palette + vinculável) recarrega o ficheiro do disco com
+  confirmação quando há alterações não guardadas.
 - [ ] **Renomear unificado** 💡 Acode #2958 — Consolidar o fluxo de rename
   do file-browser com tratamento de erros claro (refatoração upstream).
 - [ ] **Formatters entre modos de plugin** 💡 Acode #2976 — Modos de plugin

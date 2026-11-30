@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Ostrzeżenia",
 	"inspector console error": "Błędy",
 	"inspector tree retry": "Spróbuj ponownie",
-	"inspector net no body": "Brak przechwyconej treści (media lub pusta odpowiedź)"
+	"inspector net no body": "Brak przechwyconej treści (media lub pusta odpowiedź)",
+	"revert file": "Przywróć plik",
+	"revert file warning": "Odrzucić niezapisane zmiany i ponownie wczytać plik z dysku?",
+	"file reverted": "Plik przywrócony",
+	"path copied": "Ścieżka skopiowana"
 }

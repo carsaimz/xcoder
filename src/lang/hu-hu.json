@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Figyelmeztetések",
 	"inspector console error": "Hibák",
 	"inspector tree retry": "Próbálja újra",
-	"inspector net no body": "Nincs rögzített törzs (média vagy üres válasz)"
+	"inspector net no body": "Nincs rögzített törzs (média vagy üres válasz)",
+	"revert file": "Fájl visszaállítása",
+	"revert file warning": "Elveti a nem mentett módosításokat, és újra betölti a fájlt a lemezről?",
+	"file reverted": "A fájl visszaállítva",
+	"path copied": "Elérési út másolva"
 }

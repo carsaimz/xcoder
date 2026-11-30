@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Предупреждения",
 	"inspector console error": "Ошибки",
 	"inspector tree retry": "Повторить",
-	"inspector net no body": "Тело не захвачено (медиа или пустой ответ)"
+	"inspector net no body": "Тело не захвачено (медиа или пустой ответ)",
+	"revert file": "Вернуть файл",
+	"revert file warning": "Отменить несохранённые изменения и перезагрузить файл с диска?",
+	"file reverted": "Файл возвращён",
+	"path copied": "Путь скопирован"
 }

@@ -2378,5 +2378,9 @@
 	"inspector console warn": "ਚੇਤਾਵਨੀਆਂ",
 	"inspector console error": "ਗਿਣਤੀਆਂ",
 	"inspector tree retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼",
-	"inspector net no body": "ਕੋਈ ਬਾਡੀ ਕੈਪਚਰ ਨਹੀਂ (ਮੀਡੀਆ ਜਾਂ ਖਾਲੀ ਜਵਾਬ)"
+	"inspector net no body": "ਕੋਈ ਬਾਡੀ ਕੈਪਚਰ ਨਹੀਂ (ਮੀਡੀਆ ਜਾਂ ਖਾਲੀ ਜਵਾਬ)",
+	"revert file": "ਫਾਈਲ ਵਾਪਸ ਲਿਆਓ",
+	"revert file warning": "ਨਾ ਸੰਭਾਲੇ ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰਕੇ ਡਿਸਕ ਤੋਂ ਫਾਈਲ ਦੁਬਾਰਾ ਲੋਡ ਕਰਨਾ ਹੈ?",
+	"file reverted": "ਫਾਈਲ ਵਾਪਸ ਆ ਗਈ",
+	"path copied": "ਰਾਹ ਕਾਪੀ ਹੋ ਗਿਆ"
 }

@@ -2378,5 +2378,9 @@
 	"inspector console warn": "אזהרות",
 	"inspector console error": "שגיאות",
 	"inspector tree retry": "נסה שוב",
-	"inspector net no body": "אין גוף שנתפס (מדיה או תגובה ריקה)"
+	"inspector net no body": "אין גוף שנתפס (מדיה או תגובה ריקה)",
+	"revert file": "שחזור קובץ",
+	"revert file warning": "להתעלם משינויים שלא נשמרו ולטעון מחדש את הקובץ מהכונן?",
+	"file reverted": "הקובץ שוחזר",
+	"path copied": "הנתיב הועתק"
 }

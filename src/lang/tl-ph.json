@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Mga Babala",
 	"inspector console error": "Mga Error",
 	"inspector tree retry": "Subukan muli",
-	"inspector net no body": "Walang nakuhang body (media o walang laman na tugon)"
+	"inspector net no body": "Walang nakuhang body (media o walang laman na tugon)",
+	"revert file": "Ibalik ang file",
+	"revert file warning": "Itapon ang mga hindi na-save na pagbabago at i-load muli ang file mula sa disk?",
+	"file reverted": "Naibalik ang file",
+	"path copied": "Nakopya ang path"
 }

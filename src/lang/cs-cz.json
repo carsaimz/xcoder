@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Varování",
 	"inspector console error": "Chyby",
 	"inspector tree retry": "Zkusit znovu",
-	"inspector net no body": "Bez zachyceného těla (média nebo prázdná odpověď)"
+	"inspector net no body": "Bez zachyceného těla (média nebo prázdná odpověď)",
+	"revert file": "Vrátit soubor",
+	"revert file warning": "Zahodit neuložené změny a znovu načíst soubor z disku?",
+	"file reverted": "Soubor byl vrácen",
+	"path copied": "Cesta zkopírována"
 }

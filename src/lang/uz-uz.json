@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Ogohlantirishlar",
 	"inspector console error": "Xatolar",
 	"inspector tree retry": "Yana urinib ko'ring",
-	"inspector net no body": "Tana olinmagan (media yoki bo'sh javob)"
+	"inspector net no body": "Tana olinmagan (media yoki bo'sh javob)",
+	"revert file": "Faylni tiklash",
+	"revert file warning": "Saqlanmagan oʻzgarishlarni bekor qilib, faylni diskdan qayta yuklaysizmi?",
+	"file reverted": "Fayl tiklandi",
+	"path copied": "Yoʻl nusxalandi"
 }

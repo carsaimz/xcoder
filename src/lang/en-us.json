@@ -2361,5 +2361,20 @@
 	"inspector console warn": "Warns",
 	"inspector console error": "Errors",
 	"inspector tree retry": "Try again",
-	"inspector net no body": "No captured body (media or empty response)"
+	"inspector net no body": "No captured body (media or empty response)",
+	"revert file": "Revert file",
+	"revert file warning": "Discard unsaved changes and reload the file from disk?",
+	"file reverted": "File reverted",
+	"path copied": "Path copied",
+	"cmd:sortLinesAsc": "Sort Lines Ascending",
+	"cmd:sortLinesDesc": "Sort Lines Descending",
+	"cmd:sortLinesCaseInsensitive": "Sort Lines (Case Insensitive)",
+	"cmd:reverseLines": "Reverse Line Order",
+	"cmd:deleteDuplicateLines": "Delete Duplicate Lines",
+	"cmd:transformUppercase": "Transform to Uppercase",
+	"cmd:transformLowercase": "Transform to Lowercase",
+	"cmd:trimTrailingWhitespace": "Trim Trailing Whitespace",
+	"cmd:toggleWordWrap": "Toggle Word Wrap",
+	"cmd:copyActivePath": "Copy File Path",
+	"cmd:revertActiveFile": "Revert File"
 }

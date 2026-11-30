@@ -2378,5 +2378,9 @@
 	"inspector console warn": "Uyarılar",
 	"inspector console error": "Hatalar",
 	"inspector tree retry": "Tekrar dene",
-	"inspector net no body": "Yakalanan gövde yok (medya veya boş yanıt)"
+	"inspector net no body": "Yakalanan gövde yok (medya veya boş yanıt)",
+	"revert file": "Dosyayı geri al",
+	"revert file warning": "Kaydedilmemiş değişiklikleri atıp dosyayı diskten yeniden yüklemek istiyor musunuz?",
+	"file reverted": "Dosya geri alındı",
+	"path copied": "Yol kopyalandı"
 }
