@@ -10,14 +10,9 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="português"></a>
 
 ## [1.8.50] - 2026-11-30
-### Fixed
-- **Selected sidebar option went invisible**: the VS Code UI skin drew its active-view accent bar on `::before` — the same pseudo-element codicons use to render the glyph — so tapping an option erased its own icon. The accent bar now uses `::after` and the glyph stays visible
-- **Marketplace plugins never updated**: `checkPluginsUpdate` returned an empty list by design, so every installed plugin stayed frozen at its download version — the root cause of the Inspector plugin staying broken for four releases (the fixed 1.3.0 zip never reached the device). Updates are now detected from the bundled registry and applied automatically at every boot, with hot reload and a toast per update (disabled plugins get refreshed without reload)
 
-### Added
-- **Sketch2Code plugin (marketplace)**: draw a UI sketch on a canvas (rect/ellipse/line/text, touch, undo, shape properties) and export clean responsive HTML + CSS — copy, insert at the editor cursor or save as .html
-- **Icon Studio plugin (marketplace)**: draw icons on a 16–64 grid (rect/circle/line/polygon/freehand, transparent or solid background) and export minimal SVG with a multi-size preview — copy, insert or save as .svg
-- **Desktop editor command batch (VS Code parity)**: sort lines ascending/descending/case-insensitive, reverse lines, delete duplicate lines, transform to upper/lowercase, trim trailing whitespace, toggle word wrap, copy file path and revert file (discard unsaved changes with confirmation) — all in the command palette and keybindings editor
+### Fixed
+- Sidebar active option visible (::after accent bar), marketplace plugins auto-update at boot (Inspector finally reaches devices), Sketch2Code + Icon Studio plugins, desktop command batch (sort/transform/trim/wrap/copy path/revert); v1.8.50
 
 ## [1.8.49] - 2026-11-28
 
