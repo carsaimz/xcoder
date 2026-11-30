@@ -525,7 +525,7 @@ function registerEditorActionsCommands() {
 			const next = !settings.value.textWrap;
 			settings.update({ textWrap: next }, false);
 			toast(
-				(window.strings?.["word wrap"] || "Word wrap") +
+				(window.strings?.["text wrap"] || "Word wrap") +
 					": " +
 					(next ? window.strings?.on || "on" : window.strings?.off || "off"),
 			);
