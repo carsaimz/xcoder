@@ -108,12 +108,27 @@ export class Agent {
 
 	async systemPrompt() {
 		if (this.isSubagent) {
-			return [
+			// skills are SHARED with subagents (roadmap): the same enabled
+			// skills the main agent sees are listed here, and runSubagent
+			// grants the load_skill tool so a subagent can load playbooks
+			let skillsSection = "";
+			try {
+				const skills = await listSkills(getSkillsIo() || {});
+				skillsSection = buildSkillsSection(
+					skills,
+					settings.value.aiDisabledSkills,
+				);
+			} catch {
+				/* skills are best-effort inside subagents */
+			}
+			const lines = [
 				"You are a XCoder subagent: a focused research assistant.",
 				"Analyze the workspace with the allowed read-only tools and answer the task precisely.",
 				"Be concise: return a compact report with findings and, when relevant, exact file paths and line numbers.",
 				"Do not attempt to modify files (write tools are unavailable).",
-			].join("\n");
+			];
+			if (skillsSection) lines.push("", skillsSection);
+			return lines.join("\n");
 		}
 		const root = vshell.getRoot();
 		const context = await workspaceContext();
@@ -646,6 +661,9 @@ export async function runSubagent(args, parent) {
 			"list_open_files",
 			"web_search",
 			"read_url",
+			// skills are shared with subagents — the system prompt lists the
+			// enabled playbooks and load_skill fetches their body
+			"load_skill",
 		],
 	});
 

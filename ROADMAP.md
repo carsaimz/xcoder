@@ -216,17 +216,19 @@ ficam no build Electron/desktop; na app aparecem desativados com a nota
 - **Renderizador canvas (upstream #2988/#3066-3088):** avaliar a
   dependência `@acode.app/canvas-view` (magnifier, gutter border,
   cores do tema por CSS) para performance com ficheiros enormes.
-- **Perf de abas (#3035)** — fechar/gravar muitas abas mais rápido;
-  **hint nas opções de busca (#3042)**; **scrollbar sem reabrir o
-  teclado (#3069)**. *(Feito: mermaid no markdown #2987 — diagramas
-  renderizados no preview.)*
+- *(Feito na v1.8.52)* **hint nas opções de busca (#3042)** (tooltips
+  em maiúsculas/palavra inteira) e **scrollbar sem reabrir o teclado
+  (#3069)** (touchend cancelado não mostra o teclado). **Perf de abas
+  (#3035)** continua aberto; *(feito: mermaid no markdown #2987).*
 - *(Feito na v1.8.52)* **API launchAppwithFile (#3061)** — abrir o
   XCoder a partir de outros apps (VIEW/EDIT/SEND já tratados no
   `HandleIntent` com filtros no manifesto).
-- **Skills:** marketplace de skills (pasta `xcoder-skills` no GitHub),
-  partilha de skills com subagentes. *(Feito na v1.8.52: importar
-  skills em lote de um repositório — `owner/repo`, URL web com
-  `/tree/`/`/blob/`, layout plano `*.md` e pastas com `SKILL.md`.)*
+- **Skills:** marketplace de skills (pasta `xcoder-skills` no GitHub).
+  *(Feito na v1.8.52: importar skills em lote de um repositório —
+  `owner/repo`, URL web com `/tree/`/`/blob/`, layout plano `*.md` e
+  pastas com `SKILL.md`; partilha de skills com subagentes — o prompt
+  dos subagentes lista as skills ativas e `load_skill` fica
+  disponível para eles.)*
 - **Processo de issues:** bugs reportados nos issues do GitHub são
   verificados, corrigidos e marcados como resolvidos (ou apagados se
   duplicados/inválidos) a cada sessão.
@@ -1092,17 +1094,18 @@ the Electron/desktop build; in the app they show as disabled with a
 - **Canvas renderer (upstream #2988/#3066-3088):** evaluate
   `@acode.app/canvas-view` (magnifier, gutter border, theme colors
   from CSS) for huge-file performance.
-- **Tab perf (#3035)** — closing/saving many tabs faster; **search
-  options hints (#3042)**; **scrollbar without reopening the keyboard
-  (#3069)**. *(Done: mermaid in markdown #2987 — diagrams render in
-  the preview.)*
+- *(Done in v1.8.52)* **search options hints (#3042)** (tooltips on
+  case/whole-word) and **scrollbar without reopening the keyboard
+  (#3069)** (cancelled touchend no longer raises the keyboard). **Tab
+  perf (#3035)** stays open; *(done: mermaid in markdown #2987).*
 - *(Done in v1.8.52)* **launchAppwithFile API (#3061)** — launch
   XCoder from other apps (VIEW/EDIT/SEND already handled in
   `HandleIntent` with manifest intent filters).
-- **Skills:** skill marketplace (a `xcoder-skills` GitHub repo),
-  share skills with subagents. *(Done in v1.8.52: bulk-import skills
-  from a repository — `owner/repo`, web URLs with `/tree/`/`/blob/`,
-  flat `*.md` layout and `SKILL.md` folders.)*
+- **Skills:** skill marketplace (a `xcoder-skills` GitHub repo).
+  *(Done in v1.8.52: bulk-import skills from a repository —
+  `owner/repo`, web URLs with `/tree/`/`/blob/`, flat `*.md` layout
+  and `SKILL.md` folders; skills shared with subagents — the subagent
+  prompt lists enabled skills and load_skill is granted to them.)*
 - **Issues process:** bugs reported in the GitHub issues are verified,
   fixed and marked resolved (or deleted when duplicates/invalid) every
   session.
