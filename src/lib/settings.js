@@ -246,6 +246,8 @@ class Settings {
 			ghRepo: "",
 			ghToken: "",
 			ghBranch: "main",
+			lanServerPort: 8123, // LAN server port (lib/lanServer + pages/lanServer)
+			lanServerRoot: "", // last folder served over LAN ("" = none yet)
 			ghOAuthClientId: "",
 			ghUserLogin: "",
 			ghUserName: "",

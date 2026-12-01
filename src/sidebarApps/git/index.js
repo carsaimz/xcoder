@@ -8,6 +8,8 @@ import prompt from "dialogs/prompt";
 import select from "dialogs/select";
 import Ref from "html-tag-js/ref";
 import vshell from "lib/ai/vshell";
+import { gistsFlow } from "lib/ghGists";
+import { pullRequestsFlow } from "lib/ghPullRequests";
 import { applyGhRepo, listGhRepos, pickAndApplyGhRepo } from "lib/ghRepos";
 import {
 	refreshGhProfile,
@@ -471,6 +473,14 @@ function renderShell(mode) {
 						<span className="icon folder"></span>
 						{strings["git account repos"] || "Meus repositórios…"}
 					</button>
+					<button className="git-btn ghost" onclick={pullRequestsFlow}>
+						<span className="icon cod:git-pull-request"></span>
+						{strings["pull requests"] || "Pull requests…"}
+					</button>
+					<button className="git-btn ghost" onclick={gistsFlow}>
+						<span className="icon cod:gist"></span>
+						{strings["git gists"] || "Gists…"}
+					</button>
 				</div>
 
 				<div className="git-section">
@@ -788,6 +798,16 @@ async function scmActions() {
 			icon: "folder",
 		},
 		{
+			value: "prs",
+			text: strings["pull requests"] || "Pull requests…",
+			icon: "cod:git-pull-request",
+		},
+		{
+			value: "gists",
+			text: strings["git gists"] || "Gists…",
+			icon: "cod:gist",
+		},
+		{
 			value: "terminal",
 			text:
 				strings["git open terminal"] ||
@@ -828,6 +848,12 @@ async function scmActions() {
 			break;
 		case "repos":
 			await onAccountRepos();
+			break;
+		case "prs":
+			await pullRequestsFlow();
+			break;
+		case "gists":
+			await gistsFlow();
 			break;
 		case "terminal":
 			await openProjectTerminal();

@@ -190,6 +190,9 @@ async function loadApps() {
 		// zips, APKs, Sketch2Code/Icon Studio/Scraper output) lives in the
 		// app-private DATA_STORAGE/Download folder — one tap to see it
 		["downloads", () => import("./downloads")],
+		// LAN server (v1.8.52): share the workspace/Downloads over HTTP
+		// at http://<device-ip>:<port>/ for other devices of the network
+		["lanServer", () => import("./lanServer")],
 		["notification", () => import("./notification")],
 		["profileApp", () => import("./profile")],
 		["settingsApp", () => import("./settings")],

@@ -35,6 +35,10 @@ public class Server extends CordovaPlugin {
       this.setOnRequestHandler(args, callbackContext);
       return true;
     }
+    if ("getIps".equals(action)) {
+      this.getIps(callbackContext);
+      return true;
+    }
     if ("stop".equals(action)) {
       this.stop(args, callbackContext);
       return true;
@@ -44,6 +48,49 @@ public class Server extends CordovaPlugin {
       return true;
     }
     return false; // Returning false results in a "MethodNotFound" error.
+  }
+
+  /**
+   * Reports the device's site-local IPv4 addresses (10.x, 172.16-31.x,
+   * 192.168.x) so the LAN server page can show reachable URLs for other
+   * devices on the same Wi-Fi/hotspot. Empty array when offline.
+   *
+   * @param callbackContext
+   */
+  private void getIps(CallbackContext callbackContext) {
+    JSONArray ips = new JSONArray();
+    try {
+      java.util.Enumeration<java.net.NetworkInterface> interfaces =
+        java.net.NetworkInterface.getNetworkInterfaces();
+      while (interfaces != null && interfaces.hasMoreElements()) {
+        java.net.NetworkInterface networkInterface = interfaces.nextElement();
+        try {
+          if (
+            !networkInterface.isUp() ||
+            networkInterface.isLoopback() ||
+            networkInterface.isPointToPoint()
+          ) {
+            continue;
+          }
+        } catch (Exception e) {
+          continue;
+        }
+        java.util.Enumeration<java.net.InetAddress> addresses =
+          networkInterface.getInetAddresses();
+        while (addresses.hasMoreElements()) {
+          java.net.InetAddress address = addresses.nextElement();
+          if (address.isSiteLocalAddress()) {
+            String host = address.getHostAddress();
+            if (!ips.toString().contains(host)) {
+              ips.put(host);
+            }
+          }
+        }
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    callbackContext.success(ips);
   }
 
   /**

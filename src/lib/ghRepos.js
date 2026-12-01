@@ -104,6 +104,146 @@ export function ghToken() {
 }
 
 /**
+ * CORS-free JSON WRITE request (POST/PATCH/PUT/DELETE) for api.github.com.
+ * Same transport strategy as ghApiGet (native plugin inside the webview,
+ * fetch fallback in browser builds/tests).
+ * @param {string} method HTTP verb (POST|PATCH|PUT|DELETE)
+ * @param {string} url absolute api.github.com URL
+ * @param {object|null} body JSON body ({} for DELETE)
+ * @param {string} token
+ * @returns {Promise<any>} parsed JSON body (null for empty 204 responses)
+ */
+export async function ghApiSend(method, url, body, token) {
+	const headers = {
+		Accept: "application/vnd.github+json",
+		Authorization: `Bearer ${normalizeGhToken(token)}`,
+		"X-GitHub-Api-Version": "2022-11-28",
+		"Content-Type": "application/json",
+	};
+	const payload = body || {};
+
+	if (typeof cordova !== "undefined" && cordova.plugin?.http?.sendRequest) {
+		return new Promise((resolve, reject) => {
+			cordova.plugin.http.sendRequest(
+				url,
+				{
+					method,
+					headers,
+					data: payload,
+					serializer: "json",
+					responseType: "json",
+					timeout: 20000,
+				},
+				(response) => {
+					let data = response.data;
+					if (typeof data === "string") {
+						try {
+							data = JSON.parse(data);
+						} catch {
+							/* 204-style empty body stays null */
+							data = null;
+						}
+					}
+					resolve(data);
+				},
+				(error) => {
+					let detail = error?.error || "";
+					if (detail && typeof detail !== "string") {
+						try {
+							detail = detail?.message || JSON.stringify(detail);
+						} catch {
+							detail = String(detail);
+						}
+					}
+					reject(
+						new Error(
+							describeGhError(
+								error?.status,
+								detail || error?.statusText || "request failed",
+							),
+						),
+					);
+				},
+			);
+		});
+	}
+
+	const response = await fetch(url, {
+		method,
+		headers,
+		body: JSON.stringify(payload),
+	});
+	const text = await response.text();
+	let data = null;
+	try {
+		data = text ? JSON.parse(text) : null;
+	} catch {
+		/* non-JSON body (should not happen on api.github.com) */
+	}
+	if (!response.ok) {
+		throw new Error(
+			describeGhError(
+				response.status,
+				data?.message || text?.slice(0, 140) || "request failed",
+			),
+		);
+	}
+	return data;
+}
+
+/**
+ * GET a plain-text URL (native plugin first, fetch fallback). Used for
+ * the PR `.diff` endpoint on github.com, which has no CORS headers —
+ * works inside the webview through cordova-plugin-advanced-http.
+ * @param {string} url
+ * @param {string} [token] optional auth token
+ * @returns {Promise<string>} response body as text
+ */
+export async function ghApiGetText(url, token) {
+	const headers = {
+		Accept: "application/vnd.github.v3.diff",
+		"User-Agent": "XCoder",
+	};
+	if (token) headers.Authorization = `Bearer ${normalizeGhToken(token)}`;
+
+	if (typeof cordova !== "undefined" && cordova.plugin?.http?.sendRequest) {
+		return new Promise((resolve, reject) => {
+			cordova.plugin.http.sendRequest(
+				url,
+				{
+					method: "GET",
+					headers,
+					responseType: "text",
+					timeout: 20000,
+				},
+				(response) => {
+					const data = response.data;
+					resolve(typeof data === "string" ? data : String(data ?? ""));
+				},
+				(error) => {
+					reject(
+						new Error(
+							describeGhError(
+								error?.status,
+								error?.error || error?.statusText || "request failed",
+							),
+						),
+					);
+				},
+			);
+		});
+	}
+
+	const response = await fetch(url, { headers });
+	if (!response.ok) {
+		throw new Error(
+			describeGhError(response.status, `status ${response.status}`),
+		);
+	}
+	return response.text();
+}
+
+/**
  * Lists the user's repositories (owner + collaborator).
  * @returns {Promise<Array<object>>}
  */
