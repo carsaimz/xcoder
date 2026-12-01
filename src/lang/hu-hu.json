@@ -2463,5 +2463,10 @@
 	"lan already running": "A LAN-kiszolgáló már fut",
 	"lan no root": "Válassz mappát a kiszolgáláshoz",
 	"lan stop first": "Állítsd le a kiszolgálót a módosításhoz",
-	"lan not found": "A fájl nem található"
+	"lan not found": "A fájl nem található",
+	"ai skills import repo": "＋ Importálás tárolóból (köteg)…",
+	"ai skill repo prompt": "Skill-tároló (tulajdonos/repo vagy URL)",
+	"ai skill repo empty": "Nincs skill ezen az útvonalon",
+	"ai skill repo imported": "Skillek importálva",
+	"ai skill repo failed": "sikertelen"
 }

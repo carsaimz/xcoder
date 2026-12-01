@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN server už běží",
 	"lan no root": "Vyberte složku k servisu",
 	"lan stop first": "Změnu provedete zastavením serveru",
-	"lan not found": "Soubor nenalezen"
+	"lan not found": "Soubor nenalezen",
+	"ai skills import repo": "＋ Importovat z repozitáře (dávka)…",
+	"ai skill repo prompt": "Repozitář skills (vlastník/repo nebo URL)",
+	"ai skill repo empty": "Na této cestě nebyly nalezeny žádné skills",
+	"ai skill repo imported": "Skills importovány",
+	"ai skill repo failed": "selhaly"
 }

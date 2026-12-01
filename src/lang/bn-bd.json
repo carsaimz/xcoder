@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN সার্ভার ইতিমধ্যে চলছে",
 	"lan no root": "সরবরাহ করার জন্য একটি ফোল্ডার নির্বাচন করুন",
 	"lan stop first": "পরিবর্তন করতে সার্ভার বন্ধ করুন",
-	"lan not found": "ফাইল পাওয়া যায়নি"
+	"lan not found": "ফাইল পাওয়া যায়নি",
+	"ai skills import repo": "＋ রিপোজিটরি থেকে আমদানি (ব্যাচ)…",
+	"ai skill repo prompt": "স্কিল রিপোজিটরি (owner/repo বা URL)",
+	"ai skill repo empty": "সেই পথে কোনো স্কিল পাওয়া যায়নি",
+	"ai skill repo imported": "স্কিল আমদানি হয়েছে",
+	"ai skill repo failed": "ব্যর্থ"
 }

@@ -2463,5 +2463,10 @@
 	"lan already running": "El servidor LAN ya está en ejecución",
 	"lan no root": "Elige una carpeta para servir",
 	"lan stop first": "Detén el servidor para cambiar eso",
-	"lan not found": "Archivo no encontrado"
+	"lan not found": "Archivo no encontrado",
+	"ai skills import repo": "＋ Importar de repositorio (lote)…",
+	"ai skill repo prompt": "Repositorio de skills (dueño/repo o URL)",
+	"ai skill repo empty": "No se encontraron skills en esa ruta",
+	"ai skill repo imported": "Skills importadas",
+	"ai skill repo failed": "fallaron"
 }

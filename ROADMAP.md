@@ -218,12 +218,15 @@ ficam no build Electron/desktop; na app aparecem desativados com a nota
   cores do tema por CSS) para performance com ficheiros enormes.
 - **Perf de abas (#3035)** — fechar/gravar muitas abas mais rápido;
   **hint nas opções de busca (#3042)**; **scrollbar sem reabrir o
-  teclado (#3069)**; **mermaid no markdown (#2987, lib pele)**.
-- **API launchAppwithFile (#3061)** — abrir o XCoder a partir de
-  outros apps com um ficheiro específico.
+  teclado (#3069)**. *(Feito: mermaid no markdown #2987 — diagramas
+  renderizados no preview.)*
+- *(Feito na v1.8.52)* **API launchAppwithFile (#3061)** — abrir o
+  XCoder a partir de outros apps (VIEW/EDIT/SEND já tratados no
+  `HandleIntent` com filtros no manifesto).
 - **Skills:** marketplace de skills (pasta `xcoder-skills` no GitHub),
-  importar skills em lote de um repositório, partilha de skills com
-  subagentes.
+  partilha de skills com subagentes. *(Feito na v1.8.52: importar
+  skills em lote de um repositório — `owner/repo`, URL web com
+  `/tree/`/`/blob/`, layout plano `*.md` e pastas com `SKILL.md`.)*
 - **Processo de issues:** bugs reportados nos issues do GitHub são
   verificados, corrigidos e marcados como resolvidos (ou apagados se
   duplicados/inválidos) a cada sessão.
@@ -822,7 +825,7 @@ referência.
   funciona — investigar e portar o fix se aplicável.
 - [ ] **Realce JS/TS mais rico** 💡 Acode #2971 — JSDoc e métodos com
   realce próprio (upstream #2971) no nosso modo JS/TS.
-- [ ] **Mermaid no markdown** 💡 Acode #2987 — Renderizar diagramas mermaid
+- [x] **Mermaid no markdown** 💡 Acode #2987 — Renderizar diagramas mermaid
   no preview de markdown (upstream usa a lib pele).
 - [ ] **GFM no modo markdown** 💡 Acode #2922 — Tabelas, checkboxes e
   strikethrough (GFM) no realce e no preview.
@@ -1091,11 +1094,15 @@ the Electron/desktop build; in the app they show as disabled with a
   from CSS) for huge-file performance.
 - **Tab perf (#3035)** — closing/saving many tabs faster; **search
   options hints (#3042)**; **scrollbar without reopening the keyboard
-  (#3069)**; **mermaid in markdown (#2987, pele lib)**.
-- **launchAppwithFile API (#3061)** — launch XCoder from other apps
-  with a specific file.
+  (#3069)**. *(Done: mermaid in markdown #2987 — diagrams render in
+  the preview.)*
+- *(Done in v1.8.52)* **launchAppwithFile API (#3061)** — launch
+  XCoder from other apps (VIEW/EDIT/SEND already handled in
+  `HandleIntent` with manifest intent filters).
 - **Skills:** skill marketplace (a `xcoder-skills` GitHub repo),
-  bulk-import skills from a repository, share skills with subagents.
+  share skills with subagents. *(Done in v1.8.52: bulk-import skills
+  from a repository — `owner/repo`, web URLs with `/tree/`/`/blob/`,
+  flat `*.md` layout and `SKILL.md` folders.)*
 - **Issues process:** bugs reported in the GitHub issues are verified,
   fixed and marked resolved (or deleted when duplicates/invalid) every
   session.

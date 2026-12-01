@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN ဆာဗာ စျပီး လည္ေနသည္",
 	"lan no root": "ေဆာင္ရြက္ရန္ ဖိုလ္ဒါ ရြြးပါ",
 	"lan stop first": "ျပာင္းရန္ ဆာဗာ ရပ္ပါ",
-	"lan not found": "ဖိုင္ မေၲ့ပါ"
+	"lan not found": "ဖိုင္ မေၲ့ပါ",
+	"ai skills import repo": "＋ Repository မွ တင္သြင္း (အစုလိုက္)…",
+	"ai skill repo prompt": "Skill repository (ပိုင္ရွင္/repo သို႔မဟုတ္ URL)",
+	"ai skill repo empty": "ထိုလမ္းေၾကာင္းတြင္ skill မရွိပါ",
+	"ai skill repo imported": "Skill မ်ား တင္သြင္းျပီး",
+	"ai skill repo failed": "မေအာင္ျမင္"
 }

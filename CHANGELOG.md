@@ -14,11 +14,12 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 ### Added
 - **Gists in the Git panel** (`lib/ghGists.js`): list your gists, create a public/secret gist from the active editor file, save gist files into the current project (instant editor open, overwrite confirmation), copy the URL, edit the description and delete gists — all through the same native HTTP transport as the rest of the GitHub integration.
 - **Pull requests in the Git panel** (`lib/ghPullRequests.js`): list open PRs of the resolved repo (project remote → saved `ghRepo` → account picker), view details, open the unified diff in the editor (github.com `.diff` via native transport), create a PR from the current branch with a base branch + title suggested from the last commit, merge (merge/squash/rebase), close/reopen, copy/open URL.
+- **Batch skill import from a repository** (`lib/ai/skillsRepoImport.js` + the AI skills manager): paste `owner/repo`, a github.com URL (with `/tree/`/`/blob/` handled) or `owner/repo/subdir` and every skill is imported in one shot — flat `*.md` files and nested `<folder>/SKILL.md` layouts both supported, front-matter names respected, per-file failures collected instead of aborting the batch.
 - **LAN server** (`lib/lanServer.js` + `pages/lanServer.js` + sidebar launcher): shares the workspace (or the Downloads folder) over HTTP at `http://<phone-ip>:8123/` for other devices on the same Wi-Fi/hotspot — styled directory listing with sizes, correct MIME types, native file streaming with range support (video/PDF), traversal guard, port/folder pickers, and device IPs detected by the new native `Server.getIps` action (site-local IPv4 enumeration).
-- `ghApiSend` (POST/PATCH/PUT/DELETE) and `ghApiGetText` (plain-text CORS-free fetch) added to `lib/ghRepos.js`; `lanServerPort`/`lanServerRoot` settings defaults; 69 new i18n keys across all 31 languages.
+- `ghApiSend` (POST/PATCH/PUT/DELETE) and `ghApiGetText` (plain-text CORS-free fetch) added to `lib/ghRepos.js`; `lanServerPort`/`lanServerRoot` settings defaults; 74 new i18n keys across all 31 languages.
 
 ### Tests
-- 33 new unit tests: gist/PR endpoint shapes and payloads, token guards, owner/repo parsing (https/ssh/short forms), LAN traversal guard, listing HTML sorting/escaping and server start/stop lifecycle.
+- 43 new unit tests: gist/PR endpoint shapes and payloads, token guards, owner/repo parsing (https/ssh/short forms), LAN traversal guard, listing HTML sorting/escaping and server start/stop lifecycle.
 
 ## [1.8.51] - 2026-12-01
 

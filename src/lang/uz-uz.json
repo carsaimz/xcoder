@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN server allaqachon ishlayapti",
 	"lan no root": "Taqdim qilish uchun papka tanlang",
 	"lan stop first": "Buni o'zgartirish uchun serverni to'xtating",
-	"lan not found": "Fayl topilmadi"
+	"lan not found": "Fayl topilmadi",
+	"ai skills import repo": "＋ Repozitoriydan import (ommaviy)…",
+	"ai skill repo prompt": "Skill repozitoriyasi (owner/repo yoki URL)",
+	"ai skill repo empty": "Bu yo'lda skill topilmadi",
+	"ai skill repo imported": "Skill'lar import qilindi",
+	"ai skill repo failed": "muvaffaqiyatsiz"
 }

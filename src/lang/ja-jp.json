@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN サーバーはすでに実行中です",
 	"lan no root": "配信するフォルダーを選択してください",
 	"lan stop first": "変更するにはサーバーを停止してください",
-	"lan not found": "ファイルが見つかりません"
+	"lan not found": "ファイルが見つかりません",
+	"ai skills import repo": "＋ リポジトリからインポート（一括）…",
+	"ai skill repo prompt": "スキルのリポジトリ（owner/repo または URL）",
+	"ai skill repo empty": "そのパスにスキルが見つかりません",
+	"ai skill repo imported": "スキルをインポートしました",
+	"ai skill repo failed": "失敗"
 }

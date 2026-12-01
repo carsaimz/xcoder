@@ -2463,5 +2463,10 @@
 	"lan already running": "Máy chủ LAN đang chạy rồi",
 	"lan no root": "Chọn thư mục để phục vụ",
 	"lan stop first": "Dừng máy chủ để thay đổi",
-	"lan not found": "Không tìm thấy tệp"
+	"lan not found": "Không tìm thấy tệp",
+	"ai skills import repo": "＋ Nhập từ kho lưu trữ (loạt)…",
+	"ai skill repo prompt": "Kho kỹ năng (owner/repo hoặc URL)",
+	"ai skill repo empty": "Không có kỹ năng nào tại đường dẫn đó",
+	"ai skill repo imported": "Đã nhập kỹ năng",
+	"ai skill repo failed": "thất bại"
 }

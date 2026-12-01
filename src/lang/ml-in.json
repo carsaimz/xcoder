@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN സെർവർ ഇതിനകം പ്രവർത്തിക്കുന്നു",
 	"lan no root": "വിതരണം ചെയ്യാൻ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക",
 	"lan stop first": "മാറ്റാൻ സെർവർ നിർത്തുക",
-	"lan not found": "ഫയൽ കണ്ടില്ല"
+	"lan not found": "ഫയൽ കണ്ടില്ല",
+	"ai skills import repo": "＋ റിപ്പോസിറ്ററിയിൽ നിന്ന് ഇമ്പോർട്ട് (ബാച്ച്)…",
+	"ai skill repo prompt": "സ്കിൽ റിപ്പോസിറ്ററി (owner/repo അല്ലെങ്കിൽ URL)",
+	"ai skill repo empty": "ആ പാതയിൽ സ്കില്ലുകളൊന്നും കണ്ടില്ല",
+	"ai skill repo imported": "സ്കില്ലുകൾ ഇമ്പോർട്ട് ചെയ്തു",
+	"ai skill repo failed": "പരാജയപ്പെട്ടു"
 }

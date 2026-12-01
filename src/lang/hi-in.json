@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN सर्वर पहले से चल रहा है",
 	"lan no root": "सर्व करने के लिए फ़ोल्डर चुनें",
 	"lan stop first": "बदलने के लिए सर्वर रोकें",
-	"lan not found": "फ़ाइल नहीं मिली"
+	"lan not found": "फ़ाइल नहीं मिली",
+	"ai skills import repo": "＋ रिपॉज़िटरी से आयात करें (बैच)…",
+	"ai skill repo prompt": "स्किल रिपॉज़िटरी (owner/repo या URL)",
+	"ai skill repo empty": "उस पथ पर कोई स्किल नहीं मिली",
+	"ai skill repo imported": "स्किल आयात हुईं",
+	"ai skill repo failed": "विफल"
 }

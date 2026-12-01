@@ -2463,5 +2463,10 @@
 	"lan already running": "سرور LAN از قبل در حال اجراست",
 	"lan no root": "پوشه‌ای برای سرو انتخاب کنید",
 	"lan stop first": "برای تغییر، سرور را متوقف کنید",
-	"lan not found": "فایل یافت نشد"
+	"lan not found": "فایل یافت نشد",
+	"ai skills import repo": "＋ درون‌ریزی از مخزن (دسته)…",
+	"ai skill repo prompt": "مخزن مهارت‌ها (owner/repo یا URL)",
+	"ai skill repo empty": "هیچ مهارتی در این مسیر یافت نشد",
+	"ai skill repo imported": "مهارت‌ها درون‌ریزی شدند",
+	"ai skill repo failed": "ناموفق"
 }

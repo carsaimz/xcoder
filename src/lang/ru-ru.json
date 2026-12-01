@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN-сервер уже запущен",
 	"lan no root": "Выберите папку для раздачи",
 	"lan stop first": "Остановите сервер, чтобы изменить это",
-	"lan not found": "Файл не найден"
+	"lan not found": "Файл не найден",
+	"ai skills import repo": "＋ Импорт из репозитория (пакетно)…",
+	"ai skill repo prompt": "Репозиторий skills (владелец/repo или URL)",
+	"ai skill repo empty": "По этому пути skills не найдены",
+	"ai skill repo imported": "Skills импортированы",
+	"ai skill repo failed": "не удалось"
 }

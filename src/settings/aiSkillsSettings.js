@@ -10,6 +10,7 @@ import {
 	parseSkillMarkdown,
 	slugify,
 } from "lib/ai/skills";
+import { importSkillsFromRepo } from "lib/ai/skillsRepoImport";
 import {
 	deleteImportedSkill,
 	getSkillsIo,
@@ -88,8 +89,33 @@ async function importFromPaste() {
 	toast(`✓ ${t("ai skill imported", "Skill importada")}`, 3000);
 }
 
+async function importFromRepo() {
+	const input = await prompt(
+		t("ai skill repo prompt", "Repositório de skills (dono/repo ou URL)"),
+		"",
+		"text",
+	);
+	if (!input?.trim()) return;
+	toast(strings["loading..."] || "Loading...", 8000);
+	const result = await importSkillsFromRepo(input);
+	const count = result.imported.length;
+	const failedCount = result.failed.length;
+	if (!count && !failedCount) {
+		toast(
+			t("ai skill repo empty", "Nenhuma skill encontrada nesse caminho"),
+			4000,
+		);
+		return;
+	}
+	let message = `✓ ${t("ai skill repo imported", "Skills importadas")}: ${count}`;
+	if (failedCount)
+		message += ` — ${t("ai skill repo failed", "falharam")}: ${failedCount}`;
+	toast(message, 5000);
+}
+
 const IMPORTERS = {
 	"@import:file": importFromFile,
+	"@import:repo": importFromRepo,
 	"@import:url": importFromUrl,
 	"@import:paste": importFromPaste,
 };
@@ -141,6 +167,11 @@ export default async function aiSkillsSettings() {
 		items.push({
 			text: t("ai skills import url", "＋ Importar de URL / GitHub…"),
 			value: "@import:url",
+			className: "group-header",
+		});
+		items.push({
+			text: t("ai skills import repo", "＋ Importar de repositório (lote)…"),
+			value: "@import:repo",
 			className: "group-header",
 		});
 		items.push({

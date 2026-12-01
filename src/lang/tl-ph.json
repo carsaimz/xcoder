@@ -2463,5 +2463,10 @@
 	"lan already running": "Tumatakbo na ang LAN server",
 	"lan no root": "Pumili ng folder na ihahain",
 	"lan stop first": "Itigil ang server para baguhin iyon",
-	"lan not found": "Hindi natagpuan ang file"
+	"lan not found": "Hindi natagpuan ang file",
+	"ai skills import repo": "＋ Mag-import mula sa repositoryo (batch)…",
+	"ai skill repo prompt": "Repository ng skills (may-ari/repo o URL)",
+	"ai skill repo empty": "Walang skill sa landas na iyon",
+	"ai skill repo imported": "Nai-import ang mga skill",
+	"ai skill repo failed": "nabigo"
 }

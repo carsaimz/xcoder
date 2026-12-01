@@ -2463,5 +2463,10 @@
 	"lan already running": "Server LAN sudah berjalan",
 	"lan no root": "Pilih folder untuk dilayani",
 	"lan stop first": "Hentikan server untuk mengubahnya",
-	"lan not found": "File tidak ditemukan"
+	"lan not found": "File tidak ditemukan",
+	"ai skills import repo": "＋ Impor dari repositori (batch)…",
+	"ai skill repo prompt": "Repositori skill (owner/repo atau URL)",
+	"ai skill repo empty": "Tidak ada skill di jalur itu",
+	"ai skill repo imported": "Skill diimpor",
+	"ai skill repo failed": "gagal"
 }

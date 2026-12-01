@@ -2463,5 +2463,10 @@
 	"lan already running": "LAN sunucusu zaten çalışıyor",
 	"lan no root": "Sunulacak bir klasör seçin",
 	"lan stop first": "Bunu değiştirmek için sunucuyu durdurun",
-	"lan not found": "Dosya bulunamadı"
+	"lan not found": "Dosya bulunamadı",
+	"ai skills import repo": "＋ Depodan içe aktar (toplu)…",
+	"ai skill repo prompt": "Skills deposu (sahibi/repo veya URL)",
+	"ai skill repo empty": "Bu yolda skill bulunamadı",
+	"ai skill repo imported": "Skill'ler içe aktarıldı",
+	"ai skill repo failed": "başarısız"
 }

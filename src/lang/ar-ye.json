@@ -2463,5 +2463,10 @@
 	"lan already running": "خادم الشبكة المحلية يعمل بالفعل",
 	"lan no root": "اختر مجلداً لتقديمه",
 	"lan stop first": "أوقف الخادم لتغيير ذلك",
-	"lan not found": "الملف غير موجود"
+	"lan not found": "الملف غير موجود",
+	"ai skills import repo": "＋ استيراد من مستودع (دفعة)…",
+	"ai skill repo prompt": "مستودع المهارات (owner/repo أو رابط)",
+	"ai skill repo empty": "لا توجد مهارات في هذا المسار",
+	"ai skill repo imported": "تم استيراد المهارات",
+	"ai skill repo failed": "فشلت"
 }

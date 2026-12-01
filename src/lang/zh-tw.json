@@ -2463,5 +2463,10 @@
 	"lan already running": "區網伺服器已在執行",
 	"lan no root": "請選擇要提供的資料夾",
 	"lan stop first": "請先停止伺服器再更改",
-	"lan not found": "找不到檔案"
+	"lan not found": "找不到檔案",
+	"ai skills import repo": "＋ 從儲存庫匯入（批次）…",
+	"ai skill repo prompt": "技能儲存庫（owner/repo 或 URL）",
+	"ai skill repo empty": "該路徑下找不到技能",
+	"ai skill repo imported": "技能已匯入",
+	"ai skill repo failed": "失敗"
 }
