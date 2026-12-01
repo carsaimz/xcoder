@@ -2382,5 +2382,17 @@
 	"revert file": "Ibalik ang file",
 	"revert file warning": "Itapon ang mga hindi na-save na pagbabago at i-load muli ang file mula sa disk?",
 	"file reverted": "Naibalik ang file",
-	"path copied": "Nakopya ang path"
+	"path copied": "Nakopya ang path",
+	"downloads folder": "Mga Download",
+	"downloads empty": "Wala pang laman — ang mga file na sina-verify ng Sketch2Code, Icon Studio, Scraper at mga download ay dito napupunta.",
+	"downloads open": "Buksan sa editor",
+	"downloads copy path": "Kopyahin ang landas",
+	"downloads items": "{n} item • {size}",
+	"downloads delete confirm": "Burahin ang file na ito? Hindi na maibabalik.",
+	"downloads deleted": "Nabura",
+	"inspector details": "Mga Detalye",
+	"inspector hint": "I-tap ang row para palawakin — pindutin nang matagal para suriin",
+	"ics output": "Code at preview",
+	"skc output": "Ipakita ang code",
+	"skc hide output": "Itago ang code"
 }

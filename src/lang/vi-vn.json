@@ -2382,5 +2382,17 @@
 	"revert file": "Hoàn tác tệp",
 	"revert file warning": "Bỏ các thay đổi chưa lưu và tải lại tệp từ đĩa?",
 	"file reverted": "Đã hoàn tác tệp",
-	"path copied": "Đã sao chép đường dẫn"
+	"path copied": "Đã sao chép đường dẫn",
+	"downloads folder": "Tải xuống",
+	"downloads empty": "Chưa có gì ở đây — tệp do Sketch2Code, Icon Studio, Scraper lưu và các bản tải xuống sẽ nằm trong thư mục này.",
+	"downloads open": "Mở trong trình soạn thảo",
+	"downloads copy path": "Sao chép đường dẫn",
+	"downloads items": "{n} mục • {size}",
+	"downloads delete confirm": "Xóa tệp này? Không thể hoàn tác.",
+	"downloads deleted": "Đã xóa",
+	"inspector details": "Chi tiết",
+	"inspector hint": "Chạm dòng để mở rộng — nhấn giữ để kiểm tra",
+	"ics output": "Mã và xem trước",
+	"skc output": "Hiện mã",
+	"skc hide output": "Ẩn mã"
 }

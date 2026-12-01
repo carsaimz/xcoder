@@ -2382,5 +2382,17 @@
 	"revert file": "Kembalikan berkas",
 	"revert file warning": "Buang perubahan yang belum disimpan dan muat ulang berkas dari disk?",
 	"file reverted": "Berkas dikembalikan",
-	"path copied": "Jalur disalin"
+	"path copied": "Jalur disalin",
+	"downloads folder": "Unduhan",
+	"downloads empty": "Belum ada apa pun di sini — file yang disimpan Sketch2Code, Icon Studio, Scraper dan unduhan masuk ke folder ini.",
+	"downloads open": "Buka di editor",
+	"downloads copy path": "Salin jalur",
+	"downloads items": "{n} item • {size}",
+	"downloads delete confirm": "Hapus file ini? Tidak bisa dibatalkan.",
+	"downloads deleted": "Terhapus",
+	"inspector details": "Detail",
+	"inspector hint": "Ketuk baris untuk memperluas — tekan lama untuk memeriksa",
+	"ics output": "Kode & pratinjau",
+	"skc output": "Tampilkan kode",
+	"skc hide output": "Sembunyikan kode"
 }

@@ -186,6 +186,10 @@ async function loadApps() {
 		// study catalog back as its own icon (v1.8.43) — a launcher
 		// that opens the full-screen Learn page on tap
 		["learn", () => import("./learn")],
+		// Downloads viewer (v1.8.51): everything the app saves (plugin
+		// zips, APKs, Sketch2Code/Icon Studio/Scraper output) lives in the
+		// app-private DATA_STORAGE/Download folder — one tap to see it
+		["downloads", () => import("./downloads")],
 		["notification", () => import("./notification")],
 		["profileApp", () => import("./profile")],
 		["settingsApp", () => import("./settings")],

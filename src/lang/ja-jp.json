@@ -2382,5 +2382,17 @@
 	"revert file": "ファイルを元に戻す",
 	"revert file warning": "未保存の変更を破棄してディスクからファイルを再読み込みしますか？",
 	"file reverted": "ファイルを元に戻しました",
-	"path copied": "パスをコピーしました"
+	"path copied": "パスをコピーしました",
+	"downloads folder": "ダウンロード",
+	"downloads empty": "まだ何もありません — Sketch2Code、Icon Studio、Scraper で保存したファイルやダウンロードはこのフォルダーに入ります。",
+	"downloads open": "エディターで開く",
+	"downloads copy path": "パスをコピー",
+	"downloads items": "{n} 件 • {size}",
+	"downloads delete confirm": "このファイルを削除しますか？元に戻せません。",
+	"downloads deleted": "削除しました",
+	"inspector details": "詳細",
+	"inspector hint": "行をタップして展開 — 長押しで調査",
+	"ics output": "コードとプレビュー",
+	"skc output": "コードを表示",
+	"skc hide output": "コードを隠す"
 }

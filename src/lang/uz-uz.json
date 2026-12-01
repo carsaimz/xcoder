@@ -2382,5 +2382,17 @@
 	"revert file": "Faylni tiklash",
 	"revert file warning": "Saqlanmagan oʻzgarishlarni bekor qilib, faylni diskdan qayta yuklaysizmi?",
 	"file reverted": "Fayl tiklandi",
-	"path copied": "Yoʻl nusxalandi"
+	"path copied": "Yoʻl nusxalandi",
+	"downloads folder": "Yuklamalar",
+	"downloads empty": "Hozircha bu yer bo'sh — Sketch2Code, Icon Studio, Scraper tomonidan saqlangan fayllar va yuklamalar shu papkaga tushadi.",
+	"downloads open": "Tahrirchiada ochish",
+	"downloads copy path": "Yo'lni nusxalash",
+	"downloads items": "{n} element • {size}",
+	"downloads delete confirm": "Bu fayl o'chirilsinmi? Buni qaytarib bo'lmaydi.",
+	"downloads deleted": "O'chirildi",
+	"inspector details": "Tafsilotlar",
+	"inspector hint": "Yoyish uchun qatorga bosing — tekshirish uchun bosib turing",
+	"ics output": "Kod va ko'rinish",
+	"skc output": "Kodni ko'rsatish",
+	"skc hide output": "Kodni yashirish"
 }

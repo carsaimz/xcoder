@@ -2382,5 +2382,17 @@
 	"revert file": "還原檔案",
 	"revert file warning": "放棄未儲存的變更並從磁碟重新載入檔案？",
 	"file reverted": "檔案已還原",
-	"path copied": "路徑已複製"
+	"path copied": "路徑已複製",
+	"downloads folder": "下載",
+	"downloads empty": "這裡還是空的 —— Sketch2Code、Icon Studio、Scraper 儲存的檔案和下載內容都存放於此資料夾。",
+	"downloads open": "在編輯器中開啟",
+	"downloads copy path": "複製路徑",
+	"downloads items": "{n} 項 • {size}",
+	"downloads delete confirm": "刪除此檔案？此操作無法復原。",
+	"downloads deleted": "已刪除",
+	"inspector details": "詳情",
+	"inspector hint": "點擊行以展開 — 長按以檢查",
+	"ics output": "程式碼與預覽",
+	"skc output": "顯示程式碼",
+	"skc hide output": "隱藏程式碼"
 }

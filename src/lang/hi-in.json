@@ -2382,5 +2382,17 @@
 	"revert file": "फ़ाइल वापस लाएँ",
 	"revert file warning": "सहेजे न गए परिवर्तनों को छोड़कर फ़ाइल को डिस्क से दोबारा लोड करें?",
 	"file reverted": "फ़ाइल वापस आ गई",
-	"path copied": "पाथ कॉपी हो गया"
+	"path copied": "पाथ कॉपी हो गया",
+	"downloads folder": "डाउनलोड",
+	"downloads empty": "अभी यहाँ कुछ नहीं है — Sketch2Code, Icon Studio, Scraper से सहेजी गई फ़ाइलें और डाउनलोड इस फ़ोल्डर में आते हैं।",
+	"downloads open": "एडिटर में खोलें",
+	"downloads copy path": "पाथ कॉपी करें",
+	"downloads items": "{n} आइटम • {size}",
+	"downloads delete confirm": "यह फ़ाइल हटाएँ? यह पूर्ववत नहीं हो सकता।",
+	"downloads deleted": "हटाया गया",
+	"inspector details": "विवरण",
+	"inspector hint": "विस्तार हेतु पंक्ति पर टैप करें — जाँच हेतु लंबा दबाएँ",
+	"ics output": "कोड और पूर्वावलोकन",
+	"skc output": "कोड दिखाएँ",
+	"skc hide output": "कोड छिपाएँ"
 }

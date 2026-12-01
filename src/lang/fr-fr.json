@@ -2382,5 +2382,17 @@
 	"revert file": "Rétablir le fichier",
 	"revert file warning": "Abandonner les modifications non enregistrées et recharger le fichier depuis le disque ?",
 	"file reverted": "Fichier rétabli",
-	"path copied": "Chemin copié"
+	"path copied": "Chemin copié",
+	"downloads folder": "Téléchargements",
+	"downloads empty": "Rien ici pour l'instant — les fichiers enregistrés par Sketch2Code, Icon Studio, Scraper et les téléchargements arrivent dans ce dossier.",
+	"downloads open": "Ouvrir dans l'éditeur",
+	"downloads copy path": "Copier le chemin",
+	"downloads items": "{n} éléments • {size}",
+	"downloads delete confirm": "Supprimer ce fichier ? C'est irréversible.",
+	"downloads deleted": "Supprimé",
+	"inspector details": "Détails",
+	"inspector hint": "Touchez une ligne pour déplier — appui long pour inspecter",
+	"ics output": "Code et aperçu",
+	"skc output": "Afficher le code",
+	"skc hide output": "Masquer le code"
 }

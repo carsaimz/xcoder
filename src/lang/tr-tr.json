@@ -2382,5 +2382,17 @@
 	"revert file": "Dosyayı geri al",
 	"revert file warning": "Kaydedilmemiş değişiklikleri atıp dosyayı diskten yeniden yüklemek istiyor musunuz?",
 	"file reverted": "Dosya geri alındı",
-	"path copied": "Yol kopyalandı"
+	"path copied": "Yol kopyalandı",
+	"downloads folder": "İndirilenler",
+	"downloads empty": "Burada henüz bir şey yok — Sketch2Code, Icon Studio, Scraper tarafından kaydedilen dosyalar ve indirmeler bu klasöre gelir.",
+	"downloads open": "Editörde aç",
+	"downloads copy path": "Yolu kopyala",
+	"downloads items": "{n} öğe • {size}",
+	"downloads delete confirm": "Bu dosya silinsin mi? Bu geri alınamaz.",
+	"downloads deleted": "Silindi",
+	"inspector details": "Ayrıntılar",
+	"inspector hint": "Genişletmek için satıra dokunun — incelemek için uzun basın",
+	"ics output": "Kod ve önizleme",
+	"skc output": "Kodu göster",
+	"skc hide output": "Kodu gizle"
 }

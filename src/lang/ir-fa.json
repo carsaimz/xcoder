@@ -2382,5 +2382,17 @@
 	"revert file": "بازگرداندن فایل",
 	"revert file warning": "تغییرات ذخیره‌نشده را نادیده بگیرید و فایل را از دیسک دوباره بارگذاری کنید؟",
 	"file reverted": "فایل بازگردانده شد",
-	"path copied": "مسیر کپی شد"
+	"path copied": "مسیر کپی شد",
+	"downloads folder": "دانلودها",
+	"downloads empty": "هنوز چیزی اینجا نیست — فایل‌های ذخیره‌شده توسط Sketch2Code، Icon Studio، Scraper و دانلودها در این پوشه قرار می‌گیرند.",
+	"downloads open": "باز کردن در ویرایشگر",
+	"downloads copy path": "کپی مسیر",
+	"downloads items": "{n} مورد • {size}",
+	"downloads delete confirm": "این فایل حذف شود؟ این عمل قابل بازگشت نیست.",
+	"downloads deleted": "حذف شد",
+	"inspector details": "جزئیات",
+	"inspector hint": "برای باز شدن روی ردیف بزنید — برای بررسی نگه دارید",
+	"ics output": "کد و پیش‌نمایش",
+	"skc output": "نمایش کد",
+	"skc hide output": "پنهان کردن کد"
 }

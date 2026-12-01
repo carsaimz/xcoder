@@ -2382,5 +2382,17 @@
 	"revert file": "استعادة الملف",
 	"revert file warning": "تجاهل التغييرات غير المحفوظة وإعادة تحميل الملف من القرص؟",
 	"file reverted": "تمت استعادة الملف",
-	"path copied": "تم نسخ المسار"
+	"path copied": "تم نسخ المسار",
+	"downloads folder": "التنزيلات",
+	"downloads empty": "لا يوجد شيء هنا بعد — الملفات المحفوظة بواسطة Sketch2Code وIcon Studio وScraper والتنزيلات تصل إلى هذا المجلد.",
+	"downloads open": "فتح في المحرر",
+	"downloads copy path": "نسخ المسار",
+	"downloads items": "{n} عنصر • {size}",
+	"downloads delete confirm": "حذف هذا الملف؟ لا يمكن التراجع عن ذلك.",
+	"downloads deleted": "تم الحذف",
+	"inspector details": "التفاصيل",
+	"inspector hint": "انقر على صف للتوسيع — اضغط مطولاً للفحص",
+	"ics output": "الرمز والمعاينة",
+	"skc output": "إظهار الرمز",
+	"skc hide output": "إخفاء الرمز"
 }

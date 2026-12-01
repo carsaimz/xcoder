@@ -9,6 +9,17 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.51] - 2026-12-01
+
+### Added
+- **Downloads viewer page** (`pages/downloads.js` + sidebar launcher): everything the app saves — plugin zips, APKs, Sketch2Code HTML, Icon Studio SVG, Scraper pages, update packages — lands in the app-private `DATA_STORAGE/Download` folder nobody can find; a new «Downloads» activity-bar icon opens a full-screen listing with folder navigation, file sizes, open-in-editor, copy path and delete. 12 new i18n keys across all 31 languages.
+- **Plugin authors are now visible**: every marketplace row shows `v{version} • {author} • downloads` — all 50 official plugins are credited to **Carsai Mozambique ✓** (bundled registry + remote catalog + every plugin.json/zip manifest, minor plugins bumped to 1.0.1 so devices auto-refresh their manifests).
+
+### Fixed
+- **Icon Studio 1.1.0 — drawings were invisible**: shapes were rendered with a compounded `zoom²` scale (the context was scaled twice), pushing every rectangle/circle/line/polygon off-canvas. The grid now auto-fits the whole window and the SVG output panel is collapsible («Code & preview»), so the drawing area is much larger.
+- **Sketch2Code 1.1.0 — strokes too thin, canvas too small**: strokes now draw at their real pixel thickness (1:1 with the generated CSS border), default stroke width is 3, the HTML/CSS output is collapsible («Show code» / «Hide code») and the stage auto-fits up to 2×.
+- **Inspector 1.4.0 — Elements tab dark/invisible**: the tool ships a self-contained VS Code Dark+ palette (dark background, light text) instead of inheriting host theme variables; DevTools-style labels (teal tags, blue `#id`, sand `.classes`), clearer chevrons, and node inspection now opens a **Details drawer inside Elements** instead of jumping to the Search tab. `#text` nodes are recognized correctly (`describe()` has no `kind` field).
+
 ## [1.8.50] - 2026-11-30
 
 ### Fixed

@@ -2382,5 +2382,17 @@
 	"revert file": "Fájl visszaállítása",
 	"revert file warning": "Elveti a nem mentett módosításokat, és újra betölti a fájlt a lemezről?",
 	"file reverted": "A fájl visszaállítva",
-	"path copied": "Elérési út másolva"
+	"path copied": "Elérési út másolva",
+	"downloads folder": "Letöltések",
+	"downloads empty": "Itt még nincs semmi — a Sketch2Code, Icon Studio, Scraper által mentett fájlok és a letöltések ebbe a mappába kerülnek.",
+	"downloads open": "Megnyitás szerkesztőben",
+	"downloads copy path": "Útvonal másolása",
+	"downloads items": "{n} elem • {size}",
+	"downloads delete confirm": "Törli ezt a fájlt? Ez nem vonható vissza.",
+	"downloads deleted": "Törölve",
+	"inspector details": "Részletek",
+	"inspector hint": "Kibontáshoz koppints a sorra — vizsgálathoz tartsd lenyomva",
+	"ics output": "Kód és előnézet",
+	"skc output": "Kód megjelenítése",
+	"skc hide output": "Kód elrejtése"
 }

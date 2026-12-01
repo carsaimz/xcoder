@@ -2376,5 +2376,17 @@
 	"cmd:trimTrailingWhitespace": "Remover espaços no fim das linhas",
 	"cmd:toggleWordWrap": "Alternar quebra de linha",
 	"cmd:copyActivePath": "Copiar caminho do ficheiro",
-	"cmd:revertActiveFile": "Reverter ficheiro"
+	"cmd:revertActiveFile": "Reverter ficheiro",
+	"downloads folder": "Downloads",
+	"downloads empty": "Nada aqui ainda — ficheiros guardados pelo Sketch2Code, Icon Studio, Scraper e downloads ficam nesta pasta.",
+	"downloads open": "Abrir no editor",
+	"downloads copy path": "Copiar caminho",
+	"downloads items": "{n} itens • {size}",
+	"downloads delete confirm": "Eliminar este ficheiro? Não pode ser revertido.",
+	"downloads deleted": "Eliminado",
+	"inspector details": "Detalhes",
+	"inspector hint": "Toque numa linha para expandir — toque longo para inspecionar",
+	"ics output": "Código e pré-visualização",
+	"skc output": "Mostrar código",
+	"skc hide output": "Ocultar código"
 }

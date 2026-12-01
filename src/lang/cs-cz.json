@@ -2382,5 +2382,17 @@
 	"revert file": "Vrátit soubor",
 	"revert file warning": "Zahodit neuložené změny a znovu načíst soubor z disku?",
 	"file reverted": "Soubor byl vrácen",
-	"path copied": "Cesta zkopírována"
+	"path copied": "Cesta zkopírována",
+	"downloads folder": "Stažené",
+	"downloads empty": "Zatím zde nic není — soubory uložené Sketch2Code, Icon Studio, Scraper a stahování přijdou do této složky.",
+	"downloads open": "Otevřít v editoru",
+	"downloads copy path": "Kopírovat cestu",
+	"downloads items": "{n} položek • {size}",
+	"downloads delete confirm": "Smazat tento soubor? To nelze vrátit.",
+	"downloads deleted": "Smazáno",
+	"inspector details": "Podrobnosti",
+	"inspector hint": "Klepnutím na řádek rozbalíte — dlouhým stiskem prozkoumáte",
+	"ics output": "Kód a náhled",
+	"skc output": "Zobrazit kód",
+	"skc hide output": "Skrýt kód"
 }

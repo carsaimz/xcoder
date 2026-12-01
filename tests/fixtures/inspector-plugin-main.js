@@ -12,6 +12,7 @@
         var $url = null;
         var $status = null;
         var $tree = null;
+        var $details = null;
         var $console = null;
         var $network = null;
         var $storage = null;
@@ -66,51 +67,54 @@
         function injectStyle() {
                 if (document.getElementById(CSS_ID)) return;
                 var css = [
-                        ".xin-tool{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;font-size:14px;}",
-                        ".xin-urlbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--hairline,var(--border-color));}",
-                        ".xin-urlbar input{flex:1;min-width:0;padding:10px 12px;border-radius:var(--radius-sm,8px);border:1px solid var(--hairline,var(--border-color));background:var(--surface-2,var(--primary-color));color:var(--primary-text-color);font-size:14px;outline:none;}",
-                        ".xin-urlbar .icon{padding:8px;opacity:.8;}",
-                        ".xin-status{padding:7px 12px;font-size:12.5px;opacity:.75;border-bottom:1px solid var(--hairline,var(--border-color));min-height:18px;}",
+                        ".xin-tool{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;font-size:14px;background:#1e1e1e;color:#d4d4d4;}",
+                        ".xin-tool .icon{color:#a0a0a0;}",
+                        ".xin-urlbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #2d2d2d;}",
+                        ".xin-urlbar input{flex:1;min-width:0;padding:10px 12px;border-radius:6px;border:1px solid #3c3c3c;background:#252526;color:#d4d4d4;font-size:14px;outline:none;}",
+                        ".xin-urlbar .icon{padding:8px;opacity:.9;}",
+                        ".xin-status{padding:7px 12px;font-size:12.5px;color:#9cdcfe;border-bottom:1px solid #2d2d2d;min-height:18px;}",
                         ".xin-tabs{display:flex;flex-wrap:wrap;gap:2px 8px;padding:8px 10px 0;row-gap:2px;}",
-                        ".xin-tab{display:flex;align-items:center;gap:5px;padding:7px 9px;border:none;background:none;color:var(--primary-text-color);opacity:.6;font-size:12.5px;border-bottom:2px solid transparent;}",
-                        ".xin-tab.active{opacity:1;border-bottom-color:var(--primary-color,#4f8cff);}",
-                        ".xin-tab .xin-badge{background:var(--primary-color,#4f8cff);color:#fff;border-radius:var(--radius-full,999px);font-size:11px;padding:1px 7px;}",
+                        ".xin-tab{display:flex;align-items:center;gap:5px;padding:7px 9px;border:none;background:none;color:#d4d4d4;opacity:.6;font-size:12.5px;border-bottom:2px solid transparent;}",
+                        ".xin-tab.active{opacity:1;border-bottom-color:#0e639c;color:#ffffff;}",
+                        ".xin-tab .xin-badge{background:#0e639c;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;}",
                         ".xin-panel{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:10px 12px 24px;}",
                         ".xin-panel.hidden{display:none;}",
-                        ".xin-node{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;font-size:12.5px;font-family:monospace;min-height:28px;}",
-                        ".xin-node:active{background:var(--surface-active,var(--active-color));}",
-                        ".xin-chevron{opacity:.5;font-size:12px;flex:0 0 14px;}",
+                        ".xin-node{display:flex;align-items:center;gap:4px;padding:5px 6px;border-radius:6px;font-size:13px;font-family:monospace;min-height:32px;color:#d4d4d4;}",
+                        ".xin-node:active{background:#2a2d2e;}",
+                        ".xin-chevron{opacity:.95;color:#808080;font-size:13px;flex:0 0 16px;}",
                         ".xin-chevron.hidden{visibility:hidden;}",
-                        ".xin-tag{color:var(--primary-color,#4f8cff);word-break:break-all;}",
-                        ".xin-tag-id{opacity:.75;}",
-                        ".xin-tag-class{opacity:.6;}",
-                        ".xin-text{opacity:.7;white-space:pre-wrap;word-break:break-word;}",
-                        ".xin-console-line{display:flex;gap:8px;padding:5px 8px;border-bottom:1px solid var(--hairline,var(--border-color));font-family:monospace;font-size:12px;word-break:break-word;}",
-                ".xin-console-ts{opacity:.45;flex:0 0 auto;}",
-                ".xin-level-system{opacity:.55;font-style:italic;}",
+                        ".xin-tag{color:#4ec9b0;word-break:break-all;}",
+                        ".xin-tag-id{color:#9cdcfe;opacity:1;}",
+                        ".xin-tag-class{color:#d7ba7d;opacity:.85;}",
+                        ".xin-text{color:#c8c8c8;white-space:pre-wrap;word-break:break-word;}",
+                        ".xin-details{border:1px solid #3c3c3c;background:#252526;border-radius:8px;padding:10px;font-family:monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;color:#d4d4d4;margin-bottom:10px;max-height:45%;overflow:auto;}",
+                        ".xin-details-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;color:#9cdcfe;}",
+                        ".xin-details-head .icon{padding:4px;}",
+                        ".xin-console-line{display:flex;gap:8px;padding:5px 8px;border-bottom:1px solid #2d2d2d;font-family:monospace;font-size:12px;word-break:break-word;color:#d4d4d4;}",
+                        ".xin-console-ts{opacity:.45;flex:0 0 auto;}",
+                        ".xin-level-system{opacity:.55;font-style:italic;}",
                         ".xin-level-log{opacity:.85;}",
                         ".xin-level-warn{color:#e2b341;}",
                         ".xin-level-error{color:#f48771;}",
                         ".xin-level-info{color:#75beff;}",
                         ".xin-level-debug{opacity:.55;}",
-                        ".xin-console-inputrow{display:flex;gap:6px;padding:8px 0 0;position:sticky;bottom:0;background:var(--secondary-color,#1e1e1e);}",
-                        ".xin-console-inputrow input{flex:1;min-width:0;padding:9px 10px;border-radius:var(--radius-sm,8px);border:1px solid var(--hairline,var(--border-color));background:var(--surface-2,var(--primary-color));color:var(--primary-text-color);font-family:monospace;font-size:12.5px;outline:none;}",
-                        ".xin-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--radius-sm,8px);border:1px solid var(--hairline,var(--border-color));background:var(--surface-1,var(--secondary-color));color:var(--primary-text-color);font-size:12.5px;}",
+                        ".xin-console-inputrow{display:flex;gap:6px;padding:8px 0 0;position:sticky;bottom:0;background:#1e1e1e;}",
+                        ".xin-console-inputrow input{flex:1;min-width:0;padding:9px 10px;border-radius:6px;border:1px solid #3c3c3c;background:#252526;color:#d4d4d4;font-family:monospace;font-size:12.5px;outline:none;}",
+                        ".xin-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:6px;border:1px solid #3c3c3c;background:#2d2d2d;color:#d4d4d4;font-size:12.5px;}",
                         ".xin-chiprow{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px;}",
-                        ".xin-chip{padding:4px 10px;border-radius:var(--radius-full,999px);border:1px solid var(--hairline,var(--border-color));background:none;color:var(--primary-text-color);font-size:12px;opacity:.6;}",
-                        ".xin-chip.active{opacity:1;background:var(--surface-1,var(--secondary-color));}",
-                        ".xin-net{display:flex;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--hairline,var(--border-color));font-family:monospace;font-size:12px;word-break:break-all;}",
+                        ".xin-chip{padding:4px 10px;border-radius:999px;border:1px solid #3c3c3c;background:none;color:#d4d4d4;font-size:12px;opacity:.6;}",
+                        ".xin-chip.active{opacity:1;background:#2d2d2d;color:#ffffff;}",
+                        ".xin-net{display:flex;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid #2d2d2d;font-family:monospace;font-size:12px;word-break:break-all;color:#d4d4d4;}",
                         ".xin-net-method{opacity:.6;flex:0 0 auto;}",
                         ".xin-net-status{flex:0 0 auto;font-weight:700;}",
                         ".xin-net-ok{color:#4ec994;}.xin-net-fail{color:#f48771;}",
                         ".xin-net-url{flex:1;}",
                         ".xin-net-ms{opacity:.5;flex:0 0 auto;}",
-                        ".xin-searchrow{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--hairline,var(--border-color));}",
-                        ".xin-storage-full{font-family:monospace;font-size:11.5px;opacity:.85;word-break:break-all;padding:6px 10px;background:var(--surface-1,var(--secondary-color));border-radius:var(--radius-sm,8px);margin-top:4px;max-height:140px;overflow:auto;}",
-                        ".xin-empty{padding:18px 12px;text-align:center;opacity:.6;font-size:13px;}",
-                        ".xin-searchrow input{flex:1;min-width:0;padding:9px 10px;border-radius:var(--radius-sm,8px);border:1px solid var(--hairline,var(--border-color));background:var(--surface-2,var(--primary-color));color:var(--primary-text-color);font-size:13px;outline:none;}",
-                        ".xin-empty{padding:24px 12px;opacity:.5;text-align:center;font-size:13px;}",
-                        ".xin-inspectbox{background:var(--surface-2,var(--primary-color));border:1px solid var(--hairline,var(--border-color));border-radius:var(--radius-sm,8px);padding:10px;font-family:monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;}",
+                        ".xin-searchrow{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #2d2d2d;}",
+                        ".xin-storage-full{font-family:monospace;font-size:11.5px;color:#d4d4d4;word-break:break-all;padding:6px 10px;background:#252526;border-radius:6px;margin-top:4px;max-height:140px;overflow:auto;}",
+                        ".xin-searchrow input{flex:1;min-width:0;padding:9px 10px;border-radius:6px;border:1px solid #3c3c3c;background:#252526;color:#d4d4d4;font-size:13px;outline:none;}",
+                        ".xin-empty{padding:24px 12px;color:#9d9d9d;text-align:center;font-size:13px;}",
+                        ".xin-inspectbox{background:#252526;border:1px solid #3c3c3c;border-radius:6px;padding:10px;font-family:monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;color:#d4d4d4;}",
                 ].join("\n");
                 var style = document.createElement("style");
                 style.id = CSS_ID;
@@ -229,8 +233,17 @@
 
                 var elementsPanel = el("div", "xin-panel");
                 elementsPanel.dataset.panel = "elements";
+                // details drawer INSIDE Elements — inspecting a node must not
+                // yank the user to the Search tab anymore
+                $details = el("div", "xin-panel hidden");
+                $details.dataset.panel = "element-details";
+                $details.style.cssText = "flex:0 0 auto;max-height:46%;overflow:auto;padding:0;";
+                elementsPanel.appendChild($details);
                 $tree = el("div", "xin-tree");
                 elementsPanel.appendChild($tree);
+                var hint = el("div", "xin-empty", t("inspector hint", "Toque numa linha para expandir — toque longo para inspecionar"));
+                hint.style.padding = "6px 4px";
+                elementsPanel.appendChild(hint);
 
                 var consolePanel = el("div", "xin-panel hidden");
                 consolePanel.dataset.panel = "console";
@@ -454,13 +467,24 @@
                 var row = el("div", "xin-node");
                 row.style.paddingLeft = depth * 12 + "px";
                 var chevron = el("span", "xin-chevron icon codicon-chevron-right");
-                var isText = self && self.kind === "text";
+                // text nodes come back with tag "#text" (describe() has no kind field)
+                var isText = !!self && (self.kind === "text" || self.tag === "#text");
                 var hasChildren = !isText && data && data.total > 0;
                 if (!hasChildren) chevron.classList.add("hidden");
                 if (expanded.has(path)) chevron.classList.add("codicon-chevron-down");
                 row.appendChild(chevron);
-                var label = el("span", isText ? "xin-text" : "xin-tag", self ? nodeLabel(self) : "?");
-                row.appendChild(label);
+                if (isText) {
+                        row.appendChild(el("span", "xin-text", self ? nodeLabel(self) : "?"));
+                } else {
+                        // DevTools-style colored label: tag teal, id blue, classes sand
+                        row.appendChild(el("span", "xin-tag", self ? (self.tag || self.label || "?") : "?"));
+                        if (self && self.id) row.appendChild(el("span", "xin-tag-id", "#" + self.id));
+                        var cls = self && (self.classes || self.class);
+                        if (cls) {
+                                row.appendChild(el("span", "xin-tag-class",
+                                        "." + String(cls).trim().split(/\s+/).join(".")));
+                        }
+                }
                 row.addEventListener("click", function () {
                         if (isText) {
                                 inspectNode(path);
@@ -503,31 +527,47 @@
                         .sendInspectorCommand("inspect", { path: path })
                         .then(function (data) {
                                 if (!data) return;
-                                $searchOut.replaceChildren();
-                                var box = el("div", "xin-inspectbox");
-                                var styles = data.styles || {};
-                                var lines = [
-                                        nodeLabel(data.self),
-                                        "box: " + data.box.w + "×" + data.box.h + " @ " + data.box.x + "," + data.box.y,
-                                        "",
-                                        "--- " + t("inspector styles", "Estilos") + " ---",
-                                ];
-                                Object.keys(styles).forEach(function (prop) {
-                                        if (styles[prop]) lines.push(prop + ": " + styles[prop]);
-                                });
-                                box.textContent = lines.join("\n");
-                                $searchOut.appendChild(box);
-                                if (data.html) {
-                                        var htmlBox = el("div", "xin-inspectbox");
-                                        htmlBox.style.marginTop = "10px";
-                                        htmlBox.textContent = (data.htmlTruncated ? "… " : "") + data.html;
-                                        $searchOut.appendChild(htmlBox);
-                                }
-                                switchTab("search");
+                                showDetails(data);
                         })
                         .catch(function (e) {
                                 setStatus(String((e && e.message) || e));
                         });
+        }
+
+        /** Renders the node inspector (box + computed styles + outer HTML)
+         * inside the Elements tab as a closable drawer — DevTools-style. */
+        function showDetails(data) {
+                if (!$details) return;
+                var styles = data.styles || {};
+                $details.replaceChildren();
+                var head = el("div", "xin-details-head");
+                head.appendChild(el("strong", "", t("inspector details", "Detalhes") + " — " + nodeLabel(data.self)));
+                var closeBtn = el("span", "icon codicon-close");
+                closeBtn.setAttribute("role", "button");
+                closeBtn.addEventListener("click", function () {
+                        $details.classList.add("hidden");
+                        $details.replaceChildren();
+                });
+                head.appendChild(closeBtn);
+                $details.appendChild(head);
+                var body = el("div", "xin-inspectbox");
+                var lines = [
+                        "box: " + data.box.w + "×" + data.box.h + " @ " + data.box.x + "," + data.box.y,
+                        "",
+                        "--- " + t("inspector styles", "Estilos") + " ---",
+                ];
+                Object.keys(styles).forEach(function (prop) {
+                        if (styles[prop]) lines.push(prop + ": " + styles[prop]);
+                });
+                body.textContent = lines.join("\n");
+                $details.appendChild(body);
+                if (data.html) {
+                        var htmlBox = el("div", "xin-inspectbox");
+                        htmlBox.style.marginTop = "10px";
+                        htmlBox.textContent = (data.htmlTruncated ? "… " : "") + data.html;
+                        $details.appendChild(htmlBox);
+                }
+                $details.classList.remove("hidden");
         }
 
         // --------------------------------------------------------------- console

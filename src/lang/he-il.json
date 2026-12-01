@@ -2382,5 +2382,17 @@
 	"revert file": "שחזור קובץ",
 	"revert file warning": "להתעלם משינויים שלא נשמרו ולטעון מחדש את הקובץ מהכונן?",
 	"file reverted": "הקובץ שוחזר",
-	"path copied": "הנתיב הועתק"
+	"path copied": "הנתיב הועתק",
+	"downloads folder": "הורדות",
+	"downloads empty": "אין כאן עדיין כלום — קבצים שנשמרו על ידי Sketch2Code, Icon Studio, Scraper והורדות נכנסים לתיקייה זו.",
+	"downloads open": "פתח בעורך",
+	"downloads copy path": "העתק נתיב",
+	"downloads items": "{n} פריטים • {size}",
+	"downloads delete confirm": "למחוק את הקובץ הזה? לא ניתן לבטל זאת.",
+	"downloads deleted": "נמחק",
+	"inspector details": "פרטים",
+	"inspector hint": "הקש על שורה להרחבה — לחיצה ארוכה לבדיקה",
+	"ics output": "קוד ותצוגה מקדימה",
+	"skc output": "הצג קוד",
+	"skc hide output": "הסתר קוד"
 }

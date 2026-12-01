@@ -1,0 +1,91 @@
+/* Downloads viewer (pages/downloads.js) — full-screen listing of the
+   app-private DATA_STORAGE/Download folder. Uses the shared tool-page
+   shell from toolPage.scss; these rules style the listing itself. */
+
+.dl-app {
+	.dl-shell {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+	}
+
+	.dl-toolbar {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 6px 10px;
+		border-bottom: 1px solid var(--hairline, var(--border-color));
+
+		.icon {
+			padding: 8px;
+			opacity: 0.8;
+
+			&:active {
+				opacity: 0.5;
+			}
+		}
+	}
+
+	.dl-info {
+		padding: 6px 12px;
+		font-size: 11.5px;
+		opacity: 0.65;
+		word-break: break-all;
+		border-bottom: 1px solid var(--hairline, var(--border-color));
+		min-height: 16px;
+	}
+
+	.dl-list {
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+		padding-bottom: 24px;
+	}
+
+	.dl-row {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 12px;
+		min-height: 44px;
+
+		&:active {
+			background-color: var(--surface-active, var(--active-color));
+		}
+
+		.icon {
+			flex: 0 0 auto;
+			opacity: 0.8;
+		}
+
+		.dl-name {
+			flex: 1;
+			min-width: 0;
+			word-break: break-all;
+			font-size: 14px;
+		}
+
+		.dl-size {
+			flex: 0 0 auto;
+			font-size: 11.5px;
+			opacity: 0.6;
+		}
+	}
+
+	.dl-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		padding: 48px 20px;
+		text-align: center;
+		opacity: 0.6;
+		font-size: 13px;
+
+		.dl-empty-icon {
+			font-size: 42px;
+			opacity: 0.5;
+		}
+	}
+}

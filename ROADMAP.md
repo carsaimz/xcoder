@@ -16,7 +16,28 @@
 > contínua com o upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (CHANGELOG lido por completo até a v1.13.5).
 
-## ✅ Resumo v1.8.24 → v1.8.50
+## ✅ Resumo v1.8.24 → v1.8.51
+
+- **v1.8.51 — desenho visível, janelas maiores, Downloads no app e autores nos plugins:**
+  **Icon Studio 1.1.0** — causa raiz do «não mostra o que é desenhado»
+  encontrada: o contexto era escalado duas vezes (`zoom²`) e todas as
+  formas caíam fora do canvas; agora a grelha auto-encaixa na janela
+  (16–64), a saída SVG é colapsável («Código e pré-visualização») e o
+  preview fica nítido. **Sketch2Code 1.1.0** — traços com a espessura
+  real (1:1 com o border do CSS gerado), largura por defeito 3, saída
+  HTML/CSS colapsável, stage até 2×. **Inspector 1.4.0** — Elementos
+  legíveis em QUALQUER tema (paleta Dark+ autónoma, sem variáveis do
+  app), etiquetas estilo DevTools (tag teal, `#id` azul, `.classes`
+  areia), inspecção abre um painel de **Detalhes dentro da aba Elementos**
+  (não salta mais para «Procurar») e nós `#text` reconhecidos.
+  **Visualizador de Downloads** — novo ícone na activity bar abre página
+  completa com tudo o que o app guarda em `DATA_STORAGE/Download`
+  (navegação por pastas, tamanho, abrir no editor, copiar caminho,
+  eliminar); 12 chaves i18n em 31 idiomas. **Autores visíveis** — todas
+  as linhas do marketplace mostram `v{versão} • autor • downloads`; os
+  50 plugins oficiais passam a créditar **Carsai Mozambique ✓** (registry
+  embutido + catálogo remoto + todos os manifests/zips, plugins menores
+  a 1.0.1 para os dispositivos refrescarem sozinhos).
 
 - **v1.8.50 — plugin updates que chegam de facto + ferramentas de design + lote de comandos de editor:**
   **causa raiz do Inspector «sempre igual» encontrada** — o
@@ -968,7 +989,7 @@ referência.
 > with upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (their CHANGELOG fully read up to v1.13.5).
 
-## ✅ Summary v1.8.24 → v1.8.47
+## ✅ Summary v1.8.24 → v1.8.51
 
 - **v1.8.45 — internal tools back + beta channel:** Inspector fixed (`node.getBoundingClientRect` at the tree root); analyzer, inspector and scraper restored as INTERNAL tools (plugins remain optional); «Ferramentas» hub in the sidebar with Dev Tools inside; scraper image selection and download; bot avatar fix; **beta pre-release channel** (`xcoder.beta` package side by side with stable, `-beta` versions).
 - **v1.8.46/47 — manual releases + plugin-first hub + zen mode:** releases only via manual Actions dispatch (hand-written version, tag never reused, stable build rejects `-beta`); beta channel versionCode `beta.N` grows for real; the Tools hub opens the marketplace PLUGIN when installed («plugin» badge — the channel that gets fixes without a new APK), keeping the internal tool as fallback; **zen mode** (VS Code Zen Mode port) in the command palette; release notes list all commits.

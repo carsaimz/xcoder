@@ -670,12 +670,26 @@ function ListItem({
 	installed,
 	source,
 	price,
+	author,
+	author_verified,
 }) {
 	if (installed === undefined) {
 		installed = !!installedPlugins.find(({ id: _id }) => _id === id);
 	}
 	const disabledMap = settings.value.pluginsDisabled || {};
 	const enabled = disabledMap[id] !== true;
+	// official author always visible on the row (user request: plugins
+	// must show «Carsai Mozambique» / XCoder as the author)
+	const authorName = getPluginAuthorName({ author });
+	const authorPart = authorName
+		? `${authorName}${author_verified ? " ✓" : ""}`
+		: "";
+	const statsPart = installed
+		? strings.installed
+		: helpers.formatDownloadCount(downloads);
+	const subtext = [`v${version}`, authorPart, statsPart]
+		.filter(Boolean)
+		.join(" • ");
 	const $el = (
 		<div
 			data-plugin-id={id}
@@ -684,10 +698,7 @@ function ListItem({
 			style={enabled === false ? { opacity: 0.6 } : {}}
 		>
 			<span className="icon" style={{ backgroundImage: `url(${icon})` }} />
-			<span
-				className="text sub-text"
-				data-subtext={`v${version} • ${installed ? `${strings.installed}` : helpers.formatDownloadCount(downloads)}`}
-			>
+			<span className="text sub-text" data-subtext={subtext}>
 				{name}
 			</span>
 			{installed ? (

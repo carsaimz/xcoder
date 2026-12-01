@@ -2382,5 +2382,17 @@
 	"revert file": "ഫയൽ പുനഃസ്ഥാപിക്കുക",
 	"revert file warning": "സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ ഉപേക്ഷിച്ച് ഡിസ്കിൽ നിന്ന് ഫയൽ വീണ്ടും ലോഡ് ചെയ്യണോ?",
 	"file reverted": "ഫയൽ പുനഃസ്ഥാപിച്ചു",
-	"path copied": "പാത്ത് കോപ്പി ചെയ്തു"
+	"path copied": "പാത്ത് കോപ്പി ചെയ്തു",
+	"downloads folder": "ഡൗൺലോഡുകൾ",
+	"downloads empty": "ഇവിടെ ഇതുവരെ ഒന്നുമില്ല — Sketch2Code, Icon Studio, Scraper എന്നിവയിൽ സേവ് ചെയ്ത ഫയലുകളും ഡൗൺലോഡുകളും ഈ ഫോൾഡറിൽ എത്തുന്നു.",
+	"downloads open": "എഡിറ്ററിൽ തുറക്കുക",
+	"downloads copy path": "പാത പകർത്തുക",
+	"downloads items": "{n} ഇനങ്ങൾ • {size}",
+	"downloads delete confirm": "ഈ ഫയൽ ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
+	"downloads deleted": "ഇല്ലാതാക്കി",
+	"inspector details": "വിവരങ്ങൾ",
+	"inspector hint": "വിരൽ ചെരിക്കാൻ വരിയിൽ ടാപ്പ് ചെയ്യുക — പരിശോധിക്കാൻ ദീർഘനേരം അമർത്തുക",
+	"ics output": "കോഡും പ്രിവ്യൂവും",
+	"skc output": "കോഡ് കാണിക്കുക",
+	"skc hide output": "കോഡ് മറയ്ക്കുക"
 }

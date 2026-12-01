@@ -2382,5 +2382,17 @@
 	"revert file": "Datei zurücksetzen",
 	"revert file warning": "Nicht gespeicherte Änderungen verwerfen und die Datei vom Datenträger neu laden?",
 	"file reverted": "Datei zurückgesetzt",
-	"path copied": "Pfad kopiert"
+	"path copied": "Pfad kopiert",
+	"downloads folder": "Downloads",
+	"downloads empty": "Noch nichts hier — von Sketch2Code, Icon Studio, Scraper gespeicherte Dateien und Downloads landen in diesem Ordner.",
+	"downloads open": "Im Editor öffnen",
+	"downloads copy path": "Pfad kopieren",
+	"downloads items": "{n} Elemente • {size}",
+	"downloads delete confirm": "Diese Datei löschen? Das kann nicht rückgängig gemacht werden.",
+	"downloads deleted": "Gelöscht",
+	"inspector details": "Details",
+	"inspector hint": "Zeile antippen zum Aufklappen — lange drücken zum Untersuchen",
+	"ics output": "Code & Vorschau",
+	"skc output": "Code anzeigen",
+	"skc hide output": "Code ausblenden"
 }

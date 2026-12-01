@@ -2382,5 +2382,17 @@
 	"revert file": "ফাইল পুনরুদ্ধার",
 	"revert file warning": "অসংরক্ষিত পরিবর্তন বাতিল করে ডিস্ক থেকে ফাইল পুনরায় লোড করবেন?",
 	"file reverted": "ফাইল পুনরুদ্ধার হয়েছে",
-	"path copied": "পাথ কপি হয়েছে"
+	"path copied": "পাথ কপি হয়েছে",
+	"downloads folder": "ডাউনলোড",
+	"downloads empty": "এখানে এখনও কিছু নেই — Sketch2Code, Icon Studio, Scraper দিয়ে সংরক্ষিত ফাইল ও ডাউনলোড এই ফোল্ডারে জমা হয়।",
+	"downloads open": "এডিটরে খুলুন",
+	"downloads copy path": "পাথ কপি করুন",
+	"downloads items": "{n}টি আইটেম • {size}",
+	"downloads delete confirm": "এই ফাইল মুছবেন? এটি বাতিল করা যাবে না।",
+	"downloads deleted": "মুছে ফেলা হয়েছে",
+	"inspector details": "বিস্তারিত",
+	"inspector hint": "প্রসারিত করতে সারিতে ট্যাপ করুন — পরিদর্শনে চাপ ধরে রাখুন",
+	"ics output": "কোড ও প্রিভিউ",
+	"skc output": "কোড দেখান",
+	"skc hide output": "কোড লুকান"
 }

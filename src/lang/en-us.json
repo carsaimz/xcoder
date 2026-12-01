@@ -2376,5 +2376,17 @@
 	"cmd:trimTrailingWhitespace": "Trim Trailing Whitespace",
 	"cmd:toggleWordWrap": "Toggle Word Wrap",
 	"cmd:copyActivePath": "Copy File Path",
-	"cmd:revertActiveFile": "Revert File"
+	"cmd:revertActiveFile": "Revert File",
+	"downloads folder": "Downloads",
+	"downloads empty": "Nothing here yet — files saved by Sketch2Code, Icon Studio, Scraper and downloads land in this folder.",
+	"downloads open": "Open in editor",
+	"downloads copy path": "Copy path",
+	"downloads items": "{n} items • {size}",
+	"downloads delete confirm": "Delete this file? This cannot be undone.",
+	"downloads deleted": "Deleted",
+	"inspector details": "Details",
+	"inspector hint": "Tap a row to expand — long-press to inspect",
+	"ics output": "Code & preview",
+	"skc output": "Show code",
+	"skc hide output": "Hide code"
 }

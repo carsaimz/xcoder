@@ -2382,5 +2382,17 @@
 	"revert file": "Повернути файл",
 	"revert file warning": "Відхилити незбережені зміни та перезавантажити файл з диска?",
 	"file reverted": "Файл повернено",
-	"path copied": "Шлях скопійовано"
+	"path copied": "Шлях скопійовано",
+	"downloads folder": "Завантаження",
+	"downloads empty": "Тут поки порожньо — файли, збережені Sketch2Code, Icon Studio, Scraper та завантаженнями, потрапляють у цю папку.",
+	"downloads open": "Відкрити в редакторі",
+	"downloads copy path": "Копіювати шлях",
+	"downloads items": "{n} елементів • {size}",
+	"downloads delete confirm": "Видалити цей файл? Це неможливо скасувати.",
+	"downloads deleted": "Видалено",
+	"inspector details": "Подробиці",
+	"inspector hint": "Торкніться рядка, щоб розгорнути — довге натискання для огляду",
+	"ics output": "Код і перегляд",
+	"skc output": "Показати код",
+	"skc hide output": "Приховати код"
 }
