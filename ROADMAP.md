@@ -16,7 +16,25 @@
 > contínua com o upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (CHANGELOG lido por completo até a v1.13.5).
 
-## ✅ Resumo v1.8.24 → v1.8.51
+## ✅ Resumo v1.8.24 → v1.8.52
+
+- **v1.8.52 — gists, pull requests e servidor LAN no app:** o painel
+  Git ganha **Gists** (listar os meus gists, criar gist do ficheiro
+  ativo público/secreto, guardar ficheiros do gist no projeto com
+  abertura imediata no editor, copiar URL, editar descrição, eliminar)
+  e **Pull requests** (listar PRs abertos do repo atual com detalhes,
+  ver o diff unificado no editor, criar PR do branch atual para a
+  base com título sugerido do último commit, merge/squash/rebase,
+  fechar/reabrir, copiar/abrir URL — repo resolvido do remote do
+  projeto, do `ghRepo` guardado ou do seletor da conta). Novo ícone
+  **Servidor LAN** na barra lateral: partilha a pasta do projeto (ou
+  Downloads) por HTTP em `http://<ip-do-telefone>:8123/` para outros
+  dispositivos da mesma Wi-Fi/hotspot — listagem de diretórios
+  estilizada, MIME correto, streaming de ficheiros com suporte a
+  range (vídeo/PDF), escolha de porta/pasta e IPs detetados
+  nativamente (`Server.getIps`). 69 chaves i18n em 31 idiomas;
+  33 testes novos (endpoints de gist/PR, guarda de travessia do
+  servidor LAN, listagem/HTML).
 
 - **v1.8.51 — desenho visível, janelas maiores, Downloads no app e autores nos plugins:**
   **Icon Studio 1.1.0** — causa raiz do «não mostra o que é desenhado»
@@ -989,7 +1007,24 @@ referência.
 > with upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (their CHANGELOG fully read up to v1.13.5).
 
-## ✅ Summary v1.8.24 → v1.8.51
+## ✅ Summary v1.8.24 → v1.8.52
+
+- **v1.8.52 — gists, pull requests and a LAN server in the app:** the
+  Git panel gains **Gists** (list mine, create a gist from the current
+  file public/secret, save gist files into the project with instant
+  editor open, copy URL, edit description, delete) and **Pull
+  requests** (list open PRs of the current repo with details, view the
+  unified diff in the editor, create a PR from the current branch into
+  the base with a title suggested from the last commit,
+  merge/squash/rebase, close/reopen, copy/open URL — the repo comes
+  from the project remote, the saved `ghRepo` or the account picker).
+  New **LAN server** icon in the activity bar: shares the project
+  folder (or Downloads) over HTTP at `http://<phone-ip>:8123/` for
+  other devices on the same Wi-Fi/hotspot — styled directory listing,
+  correct MIME, file streaming with range support (video/PDF),
+  port/folder choice and natively detected IPs (`Server.getIps`). 69
+  i18n keys across 31 languages; 33 new tests (gist/PR endpoints, LAN
+  traversal guard, listing HTML).
 
 - **v1.8.45 — internal tools back + beta channel:** Inspector fixed (`node.getBoundingClientRect` at the tree root); analyzer, inspector and scraper restored as INTERNAL tools (plugins remain optional); «Ferramentas» hub in the sidebar with Dev Tools inside; scraper image selection and download; bot avatar fix; **beta pre-release channel** (`xcoder.beta` package side by side with stable, `-beta` versions).
 - **v1.8.46/47 — manual releases + plugin-first hub + zen mode:** releases only via manual Actions dispatch (hand-written version, tag never reused, stable build rejects `-beta`); beta channel versionCode `beta.N` grows for real; the Tools hub opens the marketplace PLUGIN when installed («plugin» badge — the channel that gets fixes without a new APK), keeping the internal tool as fallback; **zen mode** (VS Code Zen Mode port) in the command palette; release notes list all commits.
