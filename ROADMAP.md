@@ -1112,11 +1112,15 @@ with what already ships in the APK and what comes next.
 
 **Next in the port (by value):**
 
-1. **Visual diff editor** (`@codemirror/merge`) — side-by-side/inline
-   diffs before committing and tab-to-tab comparison.
-3. **Keybindings editor** — view/edit shortcuts in the UI (engine ready).
-6. **Multi-root workspaces** — more than one open folder.
-7. **Timeline with diff** — compare saved file versions.
+5. **Multi-root workspaces** — more than one open folder.
+
+**(Done in v1.8.48)** **Visual diff editor** (`@codemirror/merge`) —
+side-by-side/inline diffs (Tools hub, `openDiff` palette command,
+timeline «diff vs current file», diff vs HEAD in the Git panel).
+**(Done in v1.8.48)** **Keybindings editor** — searchable list of every
+registered command with its effective key, tap to rebind (typed combos,
+`Ctrl-K Ctrl-C` chords, empty to unbind), conflict detection, reset to
+defaults and direct JSON editing; `openKeybindings` palette command.
 
 **Mobile limitations (clearly marked):** keyboard chords (Ctrl+K Z),
 alt+drag column selection, desktop extensions and remote debugging stay on
