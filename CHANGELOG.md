@@ -9,6 +9,16 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.53] - 2026-12-02
+
+### Added
+- GitHub Actions runs (list/details/re-run) + github.dev/Codespaces deep links in the Git panel; export project as zip in Tools; rendered in-app changelog on About; roadmap marked (gists/PRs/Actions/LAN/task runner done); 28 backfilled i18n keys across 31 languages; 33 new tests
+
+### Fixed
+- Boot with defaults instead of dying when storage reads fail
+- Rename the DELETEs test title flagged by the typos CI step
+
+
 ## [1.8.52] - 2026-12-01
 
 ### Added
