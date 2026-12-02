@@ -16,9 +16,9 @@
 > contínua com o upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (CHANGELOG lido por completo até a v1.13.5).
 
-## ✅ Resumo v1.8.24 → v1.8.53
+## ✅ Resumo v1.8.24 → v1.8.54
 
-- **v1.8.53 — causa raiz do arranque no PC (Windows) encontrada e corrigida:**
+- **v1.8.54 — causa raiz do arranque no PC (Windows) encontrada e corrigida:**
   «storage is unavailable … File encoding error [{code:5}]» — o código
   vendido do cordova-plugin-file rejeita QUALQUER URL cujo `split(':')`
   dê mais de duas partes com `ENCODING_ERR` (código 5) ANTES de chegar
@@ -250,7 +250,7 @@ ficam no build Electron/desktop; na app aparecem desativados com a nota
   verificados, corrigidos e marcados como resolvidos (ou apagados se
   duplicados/inválidos) a cada sessão.
 - **Desktop:** paridade das ferramentas no build Electron (desktop.yml)
-  — todas as novas páginas funcionam em Windows/Linux. *(v1.8.53: causa
+  — todas as novas páginas funcionam em Windows/Linux. *(v1.8.54: causa
   raiz do arranque mortal no Windows corrigida — URLs `file:///C:/…`
   deixam de rebentar no check vendido do cordova-plugin-file; assets
   resolvem no caminho certo.)*
@@ -1037,9 +1037,9 @@ referência.
 > with upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (their CHANGELOG fully read up to v1.13.5).
 
-## ✅ Summary v1.8.24 → v1.8.53
+## ✅ Summary v1.8.24 → v1.8.54
 
-- **v1.8.53 — root cause of the Windows PC boot crash found and fixed:**
+- **v1.8.54 — root cause of the Windows PC boot crash found and fixed:**
   "storage is unavailable … File encoding error [{code:5}]" — the vendored
   cordova-plugin-file www code rejects ANY URI whose `split(':')` yields
   more than two parts with `ENCODING_ERR` (code 5) BEFORE the exec bridge;

@@ -9,7 +9,7 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
-## [1.8.53] - 2026-12-03
+## [1.8.54] - 2026-12-03
 
 ### Fixed
 - **PC (Windows): app failed to start — "storage is unavailable … File encoding error [{code:5}]"** — root cause found and fixed. The vendored cordova-plugin-file www layer rejects any URI whose `split(':')` yields more than two parts with `ENCODING_ERR` (code 5) **before** the call ever reaches the exec bridge. Windows drive URLs produced by `requestAllPaths` (`file:///C:/Users/…`) carry that second colon, so on Windows PCs **every** storage call — settings.json, plugins, snippets, cache — failed client-side with code 5 and the boot died on the splash screen. Linux/macOS `file://` URLs keep a single colon, which is why desktop only worked there. Fix: a desktop `resolveLocalFileSystemURL` shim (`desktop/resolve.cjs`) routes the URI forms the File service understands (`file://` with any colon count, `cdvfile://localhost/<fs>/`, plain Windows/POSIX paths) straight to `File → resolveLocalFileSystemURI`, bypassing the vendored sanity check, and keeps the vendored behavior for foreign schemes (`content://`, …). `services.toRealPath` already handled every accepted form, so no storage layout changes — data written by previous desktop builds keeps working.
@@ -18,6 +18,15 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 
 ### Tests
 - 16 new unit tests (`tests/unit/desktopFileResolver.test.js`): the bypass contract (`file:///C:/…` documented as rejected by the vendored check), entry construction (file/directory, filesystem name fallback), numeric `FileError` code mapping, foreign-scheme delegation, and `services.toRealPath`/`fsNameFor` root mapping (files/cache/app, POSIX + cdvfile). Full suite: 1621 green.
+
+## [1.8.53] - 2026-12-02
+
+### Added
+- GitHub Actions runs (list/details/re-run) + github.dev/Codespaces deep links in the Git panel; export project as zip in Tools; rendered in-app changelog on About; roadmap marked (gists/PRs/Actions/LAN/task runner done); 28 backfilled i18n keys across 31 languages; 33 new tests
+
+### Fixed
+- Boot with defaults instead of dying when storage reads fail
+- Rename the DELETEs test title flagged by the typos CI step
 
 ## [1.8.52] - 2026-12-01
 
