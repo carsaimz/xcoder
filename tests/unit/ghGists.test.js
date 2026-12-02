@@ -113,7 +113,7 @@ describe("ghGists API surface", () => {
                 assert.deepEqual(call.body, { description: "new" });
         });
 
-        test("deleteGhGist DELETEs the gist", async () => {
+        test("deleteGhGist sends DELETE to the gist", async () => {
                 await ghGists.deleteGhGist("g9");
                 const call = state.calls.at(-1);
                 assert.equal(call.kind, "DELETE");
