@@ -766,12 +766,15 @@ referência.
 
 - [ ] **Diff side-by-side no app Git** 🖥️ inspirado no VS Code — Duas
   colunas sincronizadas com realce por linha (atualmente só inline).
-- [ ] **Gists: guardar/abrir** ✨ — Guardar seleção/ficheiro como gist
+- [x] **Gists: guardar/abrir** ✨ — Guardar seleção/ficheiro como gist
   (secret ou público) e abrir gist existente como aba.
-- [ ] **Status das GitHub Actions** ✨ — Badge dos workflows do repo aberto
+  (app Git: listar/criar/editar/apagar e salvar ficheiro no projeto, v1.8.52)
+- [x] **Status das GitHub Actions** ✨ — Badge dos workflows do repo aberto
   no painel Git (verde/vermelho + link para o run).
-- [ ] **Pull requests do app** ✨ — Criar branch + PR a partir do app Git
+  (runs recentes com estado/detalhes/re-run, v1.8.53)
+- [x] **Pull requests do app** ✨ — Criar branch + PR a partir do app Git
   (API REST) e listar PRs abertos do repo.
+  (listar/criar/merge/close/reopen + diff unificado, v1.8.52)
 
 ## Lote H — HTML & Hosting
 
@@ -781,8 +784,9 @@ referência.
   recarregar o preview ao guardar (live reload simples sem servidor).
 - [ ] **Webview de preview melhorada** 💡 Acode #2924 — Melhorias upstream
   na webview (#2924) — avaliar e portar para o nosso preview.
-- [ ] **Servidor HTTP local com partilha LAN** ✨ — Servir a pasta do
+- [x] **Servidor HTTP local com partilha LAN** ✨ — Servir a pasta do
   projeto na rede (URL + QR) para testar no telemóvel/PC ao lado.
+  (app lateral LAN Server com streaming de ficheiros e IPs do aparelho, v1.8.52)
 
 ## Lote I — Interface & Internacionalização
 
@@ -799,8 +803,9 @@ referência.
 
 ## Lote J — JavaScript & JSON
 
-- [ ] **Runner de scripts do package.json** ✨ — Detetar scripts npm e
+- [x] **Runner de scripts do package.json** ✨ — Detetar scripts npm e
   executar com node disponível (ou avisar a falta) — saída no console.
+  (painel Tarefas com stream de saída, v1.8.46)
 - [ ] **Schemas JSON catalogadas** 🖥️ inspirado no VS Code — Validação +
   hover para tsconfig/package.json/manifest com schemas embutidas offline.
 - [ ] **Console como REPL persistente** 🖥️ inspirado no Zed — Histórico
@@ -1672,8 +1677,9 @@ Rejected/reverted upstream: #2864, #2526, #2930/#2931 (reverted in
   (edit/delete the release post) in the site's /admin area.
 - [ ] **Delta updates** ✨ — Download only the APK diff when the release
   publishes one (less data usage).
-- [ ] **Rendered in-app changelog** ✨ — Support/About page links to the
+- [x] **Rendered in-app changelog** ✨ — Support/About page links to the
   rendered CHANGELOG.md (current version highlighted).
+  (Sobre → Changelog abre a secção da versão atual numa aba, v1.8.53)
 
 ## Batch V — Voice & Visualization
 
@@ -1695,10 +1701,12 @@ Rejected/reverted upstream: #2864, #2526, #2930/#2931 (reverted in
 
 ## Batch X — eXport & eXperimental
 
-- [ ] **Export project as zip** ✨ — Project folder zip (with/without
+- [x] **Export project as zip** ✨ — Project folder zip (with/without
   node_modules) shareable via intents.
-- [ ] **Codespaces deep link** 🖥️ inspired by GitHub Codespaces — Open the
+  (Ferramentas → Export project as zip; leve pula node_modules, .git nunca, v1.8.53)
+- [x] **Codespaces deep link** 🖥️ inspired by GitHub Codespaces — Open the
   current repo in a Codespace/gitpod when the phone is not enough.
+  (app Git: github.dev e Codespaces com URL copiada, v1.8.53)
 - [ ] **Plugins on a dedicated worker** ✨ — Experimental: run heavy
   plugins on an isolated Web Worker (editor never blocks).
 

@@ -54,6 +54,12 @@ const TOOLS = [
 		descKey: "tools hub diff desc",
 		open: () => import("./diff").then((m) => m.openDiffPage()),
 	},
+	{
+		icon: "cod:file-zip",
+		nameKey: "export zip",
+		descKey: "export zip desc",
+		open: () => import("lib/projectZip").then((m) => m.exportProjectZipFlow()),
+	},
 ];
 
 /**

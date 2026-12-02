@@ -8,7 +8,9 @@ import prompt from "dialogs/prompt";
 import select from "dialogs/select";
 import Ref from "html-tag-js/ref";
 import vshell from "lib/ai/vshell";
+import { ghActionsFlow } from "lib/ghActions";
 import { gistsFlow } from "lib/ghGists";
+import { openWebIdeFlow } from "lib/ghLinks";
 import { pullRequestsFlow } from "lib/ghPullRequests";
 import { applyGhRepo, listGhRepos, pickAndApplyGhRepo } from "lib/ghRepos";
 import {
@@ -481,6 +483,10 @@ function renderShell(mode) {
 						<span className="icon cod:gist"></span>
 						{strings["git gists"] || "Gists…"}
 					</button>
+					<button className="git-btn ghost" onclick={ghActionsFlow}>
+						<span className="icon cod:rocket"></span>
+						{strings["git gh actions"] || "GitHub Actions…"}
+					</button>
 				</div>
 
 				<div className="git-section">
@@ -808,6 +814,21 @@ async function scmActions() {
 			icon: "cod:gist",
 		},
 		{
+			value: "actions",
+			text: strings["git gh actions"] || "GitHub Actions…",
+			icon: "cod:rocket",
+		},
+		{
+			value: "webEditor",
+			text: strings["git web editor"] || "Open on github.dev (web editor)",
+			icon: "cod:browser",
+		},
+		{
+			value: "codespaces",
+			text: strings["git codespaces"] || "Open in GitHub Codespaces",
+			icon: "cod:cloud",
+		},
+		{
 			value: "terminal",
 			text:
 				strings["git open terminal"] ||
@@ -854,6 +875,15 @@ async function scmActions() {
 			break;
 		case "gists":
 			await gistsFlow();
+			break;
+		case "actions":
+			await ghActionsFlow();
+			break;
+		case "webEditor":
+			await openWebIdeFlow("dev");
+			break;
+		case "codespaces":
+			await openWebIdeFlow("codespaces");
 			break;
 		case "terminal":
 			await openProjectTerminal();

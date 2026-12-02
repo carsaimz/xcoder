@@ -2462,5 +2462,22 @@
 	"ai skill repo prompt": "Skills repository (owner/repo or URL)",
 	"ai skill repo empty": "No skills found at that path",
 	"ai skill repo imported": "Skills imported",
-	"ai skill repo failed": "failed"
+	"ai skill repo failed": "failed",
+	"git gh actions": "GitHub Actions…",
+	"actions list": "Recent workflow runs",
+	"actions empty": "No workflow runs found",
+	"actions rerun": "Re-run workflow",
+	"actions rerun started": "Re-run requested",
+	"actions copy url": "Copy run URL",
+	"git web editor": "Open on github.dev (web editor)",
+	"git codespaces": "Open in GitHub Codespaces",
+	"export zip": "Export project as zip",
+	"export zip desc": "Bundle the project folder into a .zip saved in Downloads",
+	"export zip light": "Skip node_modules and .git (recommended)",
+	"export zip full": "Include everything except .git (large)",
+	"export zip building": "Packing project…",
+	"export zip saving": "Saving archive…",
+	"export zip done": "Project exported",
+	"export zip no project": "Open a project first",
+	"changelog failed": "Could not load the changelog"
 }

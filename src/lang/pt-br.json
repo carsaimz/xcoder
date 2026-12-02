@@ -2462,5 +2462,22 @@
 	"ai skill repo prompt": "Repositório de skills (dono/repo ou URL)",
 	"ai skill repo empty": "Nenhuma skill encontrada nesse caminho",
 	"ai skill repo imported": "Skills importadas",
-	"ai skill repo failed": "falharam"
+	"ai skill repo failed": "falharam",
+	"git gh actions": "GitHub Actions…",
+	"actions list": "Execuções recentes de workflows",
+	"actions empty": "Nenhuma execução de workflow encontrada",
+	"actions rerun": "Reexecutar workflow",
+	"actions rerun started": "Reexecução solicitada",
+	"actions copy url": "Copiar URL da execução",
+	"git web editor": "Abrir no github.dev (editor web)",
+	"git codespaces": "Abrir no GitHub Codespaces",
+	"export zip": "Exportar projeto como zip",
+	"export zip desc": "Empacotar a pasta do projeto num .zip salvo em Downloads",
+	"export zip light": "Pular node_modules e .git (recomendado)",
+	"export zip full": "Incluir tudo exceto .git (grande)",
+	"export zip building": "Empacotando projeto…",
+	"export zip saving": "Salvando arquivo…",
+	"export zip done": "Projeto exportado",
+	"export zip no project": "Abra um projeto primeiro",
+	"changelog failed": "Não foi possível carregar o changelog"
 }

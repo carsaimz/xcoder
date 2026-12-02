@@ -152,6 +152,17 @@ export default function AboutInclude() {
 						</div>
 					</div>
 				</div>
+				<div className="info-item" id="changelog-item" role="button">
+					<div className="info-item-icon">
+						<span className="icon cod:book"></span>
+					</div>
+					<div className="info-item-text">
+						{strings["changelog"] || "Changelog"}
+						<div className="info-item-subtext">
+							{`${strings["version"] || "Version"} ${BuildInfo.version}`}
+						</div>
+					</div>
+				</div>
 				<div className="info-item">
 					<div className="info-item-icon">
 						<span className="icon phone_android"></span>
@@ -334,6 +345,14 @@ export default function AboutInclude() {
 	$page.body
 		.querySelector("#check-updates-item")
 		?.addEventListener("click", checkForUpdates);
+
+	// Tap "Changelog" — fetches CHANGELOG.md and opens the current
+	// version's section as an editor tab (lib/changelogViewer).
+	$page.body.querySelector("#changelog-item")?.addEventListener("click", () => {
+		import("lib/changelogViewer")
+			.then((module) => module.openChangelogFlow())
+			.catch((error) => console.error(error));
+	});
 
 	// Tap "Open-source libraries" — the full list is generated from
 	// package.json into res/oss-libraries.json (all runtime deps).
