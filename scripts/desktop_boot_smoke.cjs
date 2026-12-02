@@ -168,7 +168,10 @@ const assert = (condition, message) => {
                 settingsEntry && settingsEntry.isFile === true,
                 "settings.json resolves to a FileEntry",
         );
-        const native = settingsEntry.nativeURL.replace("file://", "");
+        // The app XHRs the nativeURL (Electron allows file:// reads); here the
+        // equivalent read goes through fileURLToPath, which decodes percent
+        // escapes and drive letters correctly on Windows and POSIX.
+        const native = require("node:url").fileURLToPath(settingsEntry.nativeURL);
         assert(
                 fs.readFileSync(native, "utf8") === '{"lang":"en"}',
                 "settings.json readable through the resolved nativeURL",
