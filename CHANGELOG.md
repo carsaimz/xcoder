@@ -9,15 +9,10 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
-## [1.8.54] - 2026-12-03
+## [1.8.54] - 2026-12-02
 
 ### Fixed
-- **PC (Windows): app failed to start — "storage is unavailable … File encoding error [{code:5}]"** — root cause found and fixed. The vendored cordova-plugin-file www layer rejects any URI whose `split(':')` yields more than two parts with `ENCODING_ERR` (code 5) **before** the call ever reaches the exec bridge. Windows drive URLs produced by `requestAllPaths` (`file:///C:/Users/…`) carry that second colon, so on Windows PCs **every** storage call — settings.json, plugins, snippets, cache — failed client-side with code 5 and the boot died on the splash screen. Linux/macOS `file://` URLs keep a single colon, which is why desktop only worked there. Fix: a desktop `resolveLocalFileSystemURL` shim (`desktop/resolve.cjs`) routes the URI forms the File service understands (`file://` with any colon count, `cdvfile://localhost/<fs>/`, plain Windows/POSIX paths) straight to `File → resolveLocalFileSystemURI`, bypassing the vendored sanity check, and keeps the vendored behavior for foreign schemes (`content://`, …). `services.toRealPath` already handled every accepted form, so no storage layout changes — data written by previous desktop builds keeps working.
-- **PC: asset URLs pointed at a nonexistent folder** — `requestAllPaths` returned `applicationDirectory` as the packaged `www` folder itself, while the app builds `ASSETS_DIRECTORY = applicationDirectory + "www"` (Android's `file:///android_asset/` is the parent of `www/`). Every in-app asset URL resolved to `…/app/www/www/…` and failed. `applicationDirectory` is now the parent of `www` (matching the Android contract), so editor modes, console scripts, highlight assets and theme files resolve on desktop.
-- **PC: `cdvfile://localhost/root/…` mis-resolved bundled resources to the home folder** — paths under the app resources directory fell through `fsNameFor` to the `root` fs-name, and `toRealPath` mapped `cdvfile://localhost/root/` to the user's home. A dedicated `app` cdvfile root now maps to the packaged resources directory (added last, so a portable install nested under the home folder still resolves through the more specific roots first).
-
-### Tests
-- 16 new unit tests (`tests/unit/desktopFileResolver.test.js`): the bypass contract (`file:///C:/…` documented as rejected by the vendored check), entry construction (file/directory, filesystem name fallback), numeric `FileError` code mapping, foreign-scheme delegation, and `services.toRealPath`/`fsNameFor` root mapping (files/cache/app, POSIX + cdvfile). Full suite: 1621 green.
+- V1.8.53 — Windows file:///C:/ URLs no longer die with ENCODING_ERR (code 5)
 
 ## [1.8.53] - 2026-12-02
 
