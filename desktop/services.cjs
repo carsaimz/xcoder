@@ -145,6 +145,7 @@ function fsRoots() {
 /** Convert any URL the renderer passes to a real filesystem path. */
 function toRealPath(input) {
         if (typeof input !== "string" || !input) {
+                console.error("[xcoder-desktop] toRealPath: empty/non-string URL");
                 throw ferr(FERR.ENCODING);
         }
         let url = input;
@@ -159,7 +160,15 @@ function toRealPath(input) {
         }
 
         if (/^file:\/\//i.test(url)) {
-                return fileURLToPath(url);
+                try {
+                        return fileURLToPath(url);
+                } catch (error) {
+                        // Malformed file:// URL (bad percent-escapes, wrong
+                        // host): report the FileError contract the renderer
+                        // expects (code 5) instead of a raw TypeError.
+                        console.error("[xcoder-desktop] bad file URL:", url, error.message);
+                        throw ferr(FERR.ENCODING);
+                }
         }
 
         // Plain paths: /home/..., C:\..., /C:/...
@@ -173,6 +182,7 @@ function toRealPath(input) {
                 throw error;
         }
 
+        console.error("[xcoder-desktop] toRealPath: unrecognized URL:", url);
         throw ferr(FERR.ENCODING);
 }
 

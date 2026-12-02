@@ -303,7 +303,14 @@ async function onDeviceReady() {
 	}, 1000 * 10);
 
 	xcoder.setLoadingMessage("Loading settings...");
-	await settings.init();
+	// Boot-critical: a storage failure here used to kill the app on the
+	// splash screen ("storage is unavailable"). settings.init() already
+	// falls back to defaults internally; this guard is the last resort.
+	try {
+		await settings.init();
+	} catch (error) {
+		console.error("Settings init failed, using defaults:", error);
+	}
 	// Bundled VS Code icons file-icon pack: register before settings bind
 	// so the stored preference resolves on first sync (issue: About fix).
 	fileIcons.register(createVscodeIconsTheme());
@@ -318,10 +325,22 @@ async function onDeviceReady() {
 	registerPrettierFormatter();
 
 	xcoder.setLoadingMessage("Loading language...");
-	await lang.set(settings.value.lang);
+	try {
+		await lang.set(settings.value.lang);
+	} catch (error) {
+		// Keep the app booting with an empty strings table instead of
+		// dying on the splash screen (index.html seeds window.strings).
+		console.error("Language load failed, continuing:", error);
+		window.strings = window.strings || {};
+	}
 
 	xcoder.setLoadingMessage("Securing SFTP profiles...");
-	const sftpMigration = await migrateLegacySftpProfiles();
+	let sftpMigration = { failures: [], removedReferences: 0, recoveredFiles: 0 };
+	try {
+		sftpMigration = await migrateLegacySftpProfiles();
+	} catch (error) {
+		console.error("SFTP profile migration failed, skipping:", error);
+	}
 	for (const failure of sftpMigration.failures) {
 		logger.log(
 			"error",

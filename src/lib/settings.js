@@ -291,81 +291,112 @@ class Settings {
 
 		this.#initialized = true;
 
-		const fs = fsOperation(this.settingsFile);
+		await this.#loadFromStorage();
+	}
 
-		if (!(await fs.exists())) {
-			await this.#save();
-			this.value = structuredClone(this.#defaultSettings);
-			this.#oldSettings = structuredClone(this.#defaultSettings);
-			// First run: pick the device language when translatable,
-			// Portuguese (pt-br) otherwise.
-			this.value.lang = detectDefaultLanguage();
-			return;
-		}
+	/**
+	 * Reads settings.json without ever letting a storage failure escape:
+	 * a failed read must boot the app with defaults instead of dying on
+	 * the splash screen ("storage is unavailable ... File encoding
+	 * error"). A file that exists but cannot be read (FileError codes 4
+	 * and 5) is treated as corrupt and healed right away: it is deleted
+	 * and re-written with the defaults so the next start reads cleanly.
+	 */
+	async #loadFromStorage() {
+		try {
+			const fs = fsOperation(this.settingsFile);
 
-		const settings = helpers.parseJSON(await fs.readFile("utf8"));
-		if (settings) {
-			// make sure that all the settings are present
-			Object.keys(this.#defaultSettings).forEach((setting) => {
-				const value = settings[setting];
+			if (!(await fs.exists())) {
+				await this.#save();
+				this.value = structuredClone(this.#defaultSettings);
+				this.#oldSettings = structuredClone(this.#defaultSettings);
+				// First run: pick the device language when translatable,
+				// Portuguese (pt-br) otherwise.
+				this.value.lang = detectDefaultLanguage();
+				return;
+			}
+
+			const settings = helpers.parseJSON(await fs.readFile("utf8"));
+			if (settings) {
+				// make sure that all the settings are present
+				Object.keys(this.#defaultSettings).forEach((setting) => {
+					const value = settings[setting];
+					if (
+						value === undefined ||
+						typeof value !== typeof this.#defaultSettings[setting]
+					) {
+						settings[setting] = this.#defaultSettings[setting];
+					}
+				});
+
+				this.value = structuredClone(settings);
+				this.#oldSettings = structuredClone(settings);
+
+				// One-time migrations (v1.8.32): ship the bundled vscode-icons
+				// pack and the Dark+ editor theme to users still on the legacy
+				// builtin pack / old editor defaults. Explicit user choices
+				// (any other pack or editor theme) are kept untouched.
+				if (!this.value.vscodeIconsMigrated) {
+					this.value.vscodeIconsMigrated = true;
+					if (!this.value.iconTheme || this.value.iconTheme === "builtin") {
+						this.value.iconTheme = "vscode-icons";
+					}
+				}
+				if (!this.value.editorThemeMigrated) {
+					this.value.editorThemeMigrated = true;
+					if (this.value.editorTheme === "one_dark") {
+						this.value.editorTheme = "vscodeDark";
+					} else if (this.value.editorTheme === "noctisLilac") {
+						this.value.editorTheme = "vscodeLight";
+					}
+				}
+
+				try {
+					themes.update(ThemeBuilder.fromJSON(this.value.customTheme));
+				} catch (error) {
+					themes.update(new ThemeBuilder("Custom").toJSON());
+				}
+
+				// Ensure pluginsDisabled exists
+				if (!this.value.pluginsDisabled) this.value.pluginsDisabled = {};
+				// Ensure marketplaceUrl is a string
+				if (typeof this.value.marketplaceUrl !== "string") {
+					this.value.marketplaceUrl = "";
+				}
+				// Ensure backendUrl is a string
+				if (typeof this.value.backendUrl !== "string") {
+					this.value.backendUrl = "";
+				}
+				// Ensure aiProviderPrefs is an object
 				if (
-					value === undefined ||
-					typeof value !== typeof this.#defaultSettings[setting]
+					!this.value.aiProviderPrefs ||
+					typeof this.value.aiProviderPrefs !== "object"
 				) {
-					settings[setting] = this.#defaultSettings[setting];
+					this.value.aiProviderPrefs = {};
 				}
-			});
 
-			this.value = structuredClone(settings);
-			this.#oldSettings = structuredClone(settings);
+				return;
+			}
 
-			// One-time migrations (v1.8.32): ship the bundled vscode-icons
-			// pack and the Dark+ editor theme to users still on the legacy
-			// builtin pack / old editor defaults. Explicit user choices
-			// (any other pack or editor theme) are kept untouched.
-			if (!this.value.vscodeIconsMigrated) {
-				this.value.vscodeIconsMigrated = true;
-				if (!this.value.iconTheme || this.value.iconTheme === "builtin") {
-					this.value.iconTheme = "vscode-icons";
+			await this.reset();
+		} catch (error) {
+			console.error("Settings load failed, booting with defaults:", error);
+			this.value = structuredClone(this.#defaultSettings);
+			this.value.lang = detectDefaultLanguage();
+			this.#oldSettings = structuredClone(this.value);
+			const code = error && error.code;
+			if (code === 4 || code === 5) {
+				// The file exists but its contents cannot be read — treat it
+				// as corrupt and rewrite it so the next start is clean.
+				try {
+					await fsOperation(this.settingsFile).delete();
+					await this.#save();
+					console.warn("Healed unreadable settings file with defaults");
+				} catch (healError) {
+					console.warn("Could not heal unreadable settings file:", healError);
 				}
 			}
-			if (!this.value.editorThemeMigrated) {
-				this.value.editorThemeMigrated = true;
-				if (this.value.editorTheme === "one_dark") {
-					this.value.editorTheme = "vscodeDark";
-				} else if (this.value.editorTheme === "noctisLilac") {
-					this.value.editorTheme = "vscodeLight";
-				}
-			}
-
-			try {
-				themes.update(ThemeBuilder.fromJSON(this.value.customTheme));
-			} catch (error) {
-				themes.update(new ThemeBuilder("Custom").toJSON());
-			}
-
-			// Ensure pluginsDisabled exists
-			if (!this.value.pluginsDisabled) this.value.pluginsDisabled = {};
-			// Ensure marketplaceUrl is a string
-			if (typeof this.value.marketplaceUrl !== "string") {
-				this.value.marketplaceUrl = "";
-			}
-			// Ensure backendUrl is a string
-			if (typeof this.value.backendUrl !== "string") {
-				this.value.backendUrl = "";
-			}
-			// Ensure aiProviderPrefs is an object
-			if (
-				!this.value.aiProviderPrefs ||
-				typeof this.value.aiProviderPrefs !== "object"
-			) {
-				this.value.aiProviderPrefs = {};
-			}
-
-			return;
 		}
-
-		await this.reset();
 	}
 
 	async #save() {
