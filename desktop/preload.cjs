@@ -324,8 +324,24 @@ function boot() {
                 clobber("requestFileSystem", "requestFileSystem");
                 window.webkitRequestFileSystem = window.requestFileSystem;
                 const resolveModule = fileModules.resolveLocalFileSystemURI;
-                window.resolveLocalFileSystemURL =
+                const vendoredResolve =
                         resolveModule.resolveLocalFileSystemURL || resolveModule;
+                // The vendored implementation rejects any URI whose split(':')
+                // yields more than two parts with ENCODING_ERR (code 5) before
+                // the exec bridge — Windows drive URLs ("file:///C:/…") trip it
+                // and every storage call died with "File encoding error"
+                // (v1.8.5x PC boot report). The desktop resolver sends the URI
+                // forms services.toRealPath understands straight to the File
+                // service and keeps the vendored behavior for everything else.
+                const { createDesktopResolver } = require("./resolve.cjs");
+                window.resolveLocalFileSystemURL = createDesktopResolver({
+                        exec,
+                        FileSystem: window.FileSystem,
+                        DirectoryEntry: window.DirectoryEntry,
+                        FileEntry: window.FileEntry,
+                        FileError: window.FileError,
+                        vendoredResolve,
+                });
                 window.webkitResolveLocalFileSystemURL = window.resolveLocalFileSystemURL;
         }
 
