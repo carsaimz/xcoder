@@ -9,6 +9,15 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.56] - 2026-12-04
+
+### Fixed
+- Boot smoke uses fileURLToPath for the native read (Windows drive paths)
+
+### Maintenance
+- Boot smoke gate before installers + roadmap stale marks
+
+
 ## [1.8.55] - 2026-12-03
 
 ### Fixed
