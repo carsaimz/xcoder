@@ -9,6 +9,9 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.57] - 2026-12-07
+
+
 ## [1.8.56] - 2026-12-04
 
 ### Fixed
