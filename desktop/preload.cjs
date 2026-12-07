@@ -324,8 +324,34 @@ function boot() {
                 clobber("requestFileSystem", "requestFileSystem");
                 window.webkitRequestFileSystem = window.requestFileSystem;
                 const resolveModule = fileModules.resolveLocalFileSystemURI;
-                window.resolveLocalFileSystemURL =
-                        resolveModule.resolveLocalFileSystemURL || resolveModule;
+                // cordova-plugin-file sanity-checks every URI with
+                // `uri.split(':').length > 2` -> ENCODING_ERR (code 5). On
+                // Windows "file:///C:/Users" carries the drive-letter colon on
+                // top of the protocol colon, so EVERY folder/file under any
+                // drive was rejected before exec() — "File encoding error" on
+                // boot storage, on opening folders and on the Downloads page
+                // (v1.8.52 PC report). Hand the plugin a plain path instead
+                // ("C:/Users" — one colon, accepted), which the desktop File
+                // service resolves identically.
+                const originalResolve = resolveModule.resolveLocalFileSystemURL;
+                const desktopResolveLocalFileSystemURL = function (
+                        uri,
+                        successCallback,
+                        errorCallback,
+                ) {
+                        let target = String(uri ?? "");
+                        if (/^file:\/\/\/[A-Za-z]:/i.test(target)) {
+                                target = target.slice("file:///".length);
+                        }
+                        return originalResolve.call(
+                                resolveModule,
+                                target,
+                                successCallback,
+                                errorCallback,
+                        );
+                };
+                resolveModule.resolveLocalFileSystemURL = desktopResolveLocalFileSystemURL;
+                window.resolveLocalFileSystemURL = desktopResolveLocalFileSystemURL;
                 window.webkitResolveLocalFileSystemURL = window.resolveLocalFileSystemURL;
         }
 

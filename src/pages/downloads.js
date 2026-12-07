@@ -14,14 +14,31 @@ import "./downloads.scss";
  * todos conseguem localizar diretório), que tal adicionar algo como página,
  * no app, que exibe tudo o que tem guardado lá?» (v1.8.51).
  *
- * Every in-app download (plugins, APKs, update zips) and every file saved
- * by tools/plugins (Sketch2Code HTML, Icon Studio SVG, Scraper pages…)
- * lands in the app-private folder DATA_STORAGE/Download — a path normal
- * users cannot browse to. This page surfaces ALL of it inside the app:
- * folder navigation, size/date, open-in-editor and delete.
+ * Where files land:
+ *   Android — the app-private folder DATA_STORAGE/Download (fetch/http
+ *   transports). Native system downloads (APK updates via DownloadManager)
+ *   go to the PUBLIC device Download folder — reachable through the
+ *   device-folder toolbar button.
+ *   Desktop — the OS Downloads folder (v1.8.53), the same one the browser
+ *   uses; in-app downloads land there too.
+ *
+ * This page surfaces all of it inside the app: folder navigation,
+ * size/date, open-in-editor and delete.
  */
 
 const t = (key, fallback) => strings[key] || fallback;
+
+/**
+ * Public device Download folder — the Android system DownloadManager writes
+ * here (APK updates etc.), while fetch-based downloads land in the app
+ * private DATA_STORAGE/Download. Empty string when unavailable (desktop).
+ * @returns {string}
+ */
+function deviceDownloadDir() {
+	if (window.xcoderDesktop) return "";
+	const root = window.cordova?.file?.externalRootDirectory;
+	return root ? Url.join(root, "Download") : "";
+}
 
 /** @type {HTMLElement|null} cached tool page container */
 let container = null;
@@ -104,10 +121,24 @@ function buildUi(containerEl) {
 				<span
 					className="icon codicon-go-to-file"
 					role="button"
-					title={t("downloads folder", "Downloads")}
+					title={t("downloads app folder", "App Download folder")}
 					onclick={() => {
 						lastDir = defaultDownloadDir();
 						render(lastDir).catch(() => {});
+					}}
+				/>
+				<span
+					className="icon codicon-device-desktop"
+					role="button"
+					style={{ display: deviceDownloadDir() ? "" : "none" }}
+					title={t("downloads device folder", "Device Download folder")}
+					onclick={() => {
+						const deviceDir = deviceDownloadDir();
+						if (!deviceDir) return;
+						lastDir = deviceDir;
+						render(deviceDir).catch((error) => {
+							toast(helpers.errorMessage(error), 3000);
+						});
 					}}
 				/>
 				<span

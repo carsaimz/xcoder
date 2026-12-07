@@ -9,6 +9,22 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.53] - 2026-12-08
+
+### Fixed
+- **Desktop: opening any folder failed with "File encoding error" (`file:///C:/…`)** — cordova-plugin-file rejects every URI carrying more than one colon (`uri.split(':').length > 2` → `ENCODING_ERR`, code 5) and on Windows the drive-letter colon in `file:///C:/Users` trips that check before the call ever reaches the native layer. The desktop preload now hands the plugin a plain path (`C:/Users`), so Internal Storage, arbitrary folders, file reads and the Downloads page all work again (the same check produced the v1.8.24 PC boot "storage unavailable / code 5" reports).
+- **Desktop: terminal did not open** — the AXS/Alpine installer is Android-only (`Terminal.isSupported()` accepts only Android ABIs and Electron reports `x64`). Desktop terminals now spawn the real host shell (`ComSpec /q /k` on Windows, `$SHELL -i` elsewhere) through `Executor.spawn("@shell")` over a local WebSocket relay with xterm attached directly; closing the tab kills the shell.
+- **Android: Downloads page looked empty after native downloads** — system DownloadManager files (APK updates) land in the PUBLIC device Download folder while the viewer only listed the app-private `DATA_STORAGE/Download`. A device-folder toolbar button now reaches the public folder.
+
+### Added
+- **Desktop: downloads land in the OS Downloads folder** (`defaultDownloadDir` → `cordova.file.downloadsDirectory`, new `downloadsDirectory` entry in the desktop `requestAllPaths`) matching desktop conventions; the Downloads viewer opens on the same folder. New i18n keys `downloads app folder` / `downloads device folder`.
+
+### Maintenance
+- **CI: Maven Central HTTP 429 hardening** — Gradle caches (`~/.gradle/caches`, `~/.gradle/wrapper`) plus a 3-attempt retry around every `cordova build android` step in `debug.yml`, `preview-build.yml` and `release.yml`; transient `Could not GET …/versioncompare-1.4.1.pom — 429 Too Many Requests` failures no longer break a build.
+
+### Tests
+- New `desktopShellCommand.test.js` (host-shell resolution for `@shell`) plus a `defaultDownloadDir` desktop case — 6 new unit tests.
+
 ## [1.8.52] - 2026-12-01
 
 ### Added

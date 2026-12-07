@@ -22,8 +22,21 @@ let seq = 0;
 /** @type {Map<string, {abort: AbortController, name: string}>} */
 const active = new Map();
 
-/** App-private Download folder (visible in the app's file browser). */
+/**
+ * Default downloads folder.
+ *
+ * Android: app-private DATA_STORAGE/Download — always writable, no runtime
+ * permission needed, and reachable from the file browser + Downloads page.
+ *
+ * Desktop: the OS Downloads folder (cordova.file.downloadsDirectory from the
+ * desktop requestAllPaths) — where desktop users expect downloads to land,
+ * and the folder the Downloads viewer opens by default.
+ */
 export function defaultDownloadDir() {
+	if (window.xcoderDesktop) {
+		const systemDownloads = window.cordova?.file?.downloadsDirectory;
+		if (systemDownloads) return systemDownloads;
+	}
 	const base = globalThis.DATA_STORAGE || "";
 	return base ? Url.join(base, "Download") : "Download";
 }

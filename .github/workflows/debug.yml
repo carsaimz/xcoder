@@ -44,6 +44,16 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" >/dev/null
 
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
@@ -63,7 +73,17 @@ jobs:
         run: |
           node utils/config.js d
           npx rspack --mode development
-          npx cordova build android -- --packageType=apk
+          # Maven Central rate-limits shared runner IPs (HTTP 429 on
+          # io.github.g00fy2:versioncompare and friends). Gradle keeps whatever
+          # dependencies already resolved, so a short retry clears it.
+          for attempt in 1 2 3; do
+            if npx cordova build android -- --packageType=apk; then
+              exit 0
+            fi
+            echo "::warning::Android build attempt ${attempt}/3 failed (often Maven Central HTTP 429)"
+            sleep 60
+          done
+          exit 1
 
       - name: Rename APK
         id: apk

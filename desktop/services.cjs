@@ -326,6 +326,7 @@ async function fileService(action, args) {
                                 externalRootDirectory: withSlash(paths.home),
                                 rootDirectory: withSlash(path.parse(paths.home).root || "/"),
                                 documentsDirectory: withSlash(paths.documents),
+                                downloadsDirectory: withSlash(paths.downloads),
                                 sharedDirectory: withSlash(paths.home),
                                 syncedDataDirectory: withSlash(paths.cache),
                                 tempDirectory: withSlash(paths.cache),
@@ -1393,8 +1394,27 @@ function executorService(action, args, emit) {
         }
 }
 
+/**
+ * The Android terminal boots an Alpine sandbox (AXS); on desktop the real
+ * host shell IS the environment. `Executor.spawn(["@shell"])` therefore
+ * means "the user's shell": ComSpec /K on Windows, $SHELL -i elsewhere.
+ * Exported for tests.
+ * @param {string|string[]} cmd command from the renderer
+ * @returns {string|string[]} command to spawn
+ */
+function resolveShellCommand(cmd) {
+        if (Array.isArray(cmd) && cmd[0] === "@shell") {
+                if (process.platform === "win32") {
+                        return [process.env.ComSpec || "cmd.exe", "/q", "/k"];
+                }
+                return [process.env.SHELL || "/bin/bash", "-i"];
+        }
+        return cmd;
+}
+
 /** Executor.spawn: raw process exposed over a local WebSocket. */
 function spawnStream(cmd, emit) {
+        cmd = resolveShellCommand(cmd);
         let WebSocketServer;
         try {
                 WebSocketServer = (state.ws ||= require("ws")).WebSocketServer;
@@ -1409,7 +1429,7 @@ function spawnStream(cmd, emit) {
         const commandArgs = isCmdArray ? cmd.slice(1) : [];
         const child = spawn(command, commandArgs, {
                 shell: !isCmdArray,
-                env: process.env,
+                env: { ...process.env, TERM: "xterm-256color" },
                 cwd: paths.home,
         });
         state.processes.set(uuid, child);
@@ -1424,6 +1444,21 @@ function spawnStream(cmd, emit) {
                 });
                 child.stdout.on("data", (chunk) => socket.send(chunk));
                 child.stderr.on("data", (chunk) => socket.send(chunk));
+                // Renderer closed the terminal tab → stop the shell (closing
+                // the WS must not leave orphan processes behind).
+                socket.on("close", () => {
+                        try {
+                                child.kill();
+                        } catch {
+                                /* already dead */
+                        }
+                        try {
+                                wss.close();
+                        } catch {
+                                /* being closed by the exit handler */
+                        }
+                        state.processes.delete(uuid);
+                });
                 child.on("close", (code) => {
                         socket.send(`\n[process exited with code ${code ?? 0}]`);
                         socket.close();
@@ -1677,6 +1712,7 @@ module.exports = {
         setPaths,
         errorCodeOf,
         execErrorPayload,
+        resolveShellCommand,
         paths: (app) => ({
                 userData: app.getPath("userData"),
                 files: path.join(app.getPath("userData"), "files"),

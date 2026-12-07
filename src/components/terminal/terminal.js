@@ -843,6 +843,12 @@ export default class TerminalComponent {
 			return this.connectToRemoteShell();
 		}
 
+		if (window.xcoderDesktop) {
+			// The AXS/Alpine sandbox is Android-only — desktop runs the
+			// real host shell through the Executor WS relay.
+			return this.connectToDesktopSession();
+		}
+
 		if (!pid) {
 			pid = await this.createSession();
 		}
@@ -954,6 +960,77 @@ export default class TerminalComponent {
 				this.onError?.(error);
 			};
 		});
+	}
+
+	/**
+	 * Desktop session: spawn the host shell (ComSpec / $SHELL — services
+	 * resolve the "@shell" sentinel) exposed as a raw WebSocket stream and
+	 * attach xterm to it directly. No AXS install, no HTTP terminal API.
+	 */
+	async connectToDesktopSession() {
+		const executor = window.Executor;
+		if (!executor?.spawnStream) {
+			throw new Error("Desktop shell executor is unavailable");
+		}
+
+		const websocket = await new Promise((resolve, reject) => {
+			let settled = false;
+			executor.spawnStream(
+				["@shell"],
+				(socket) => {
+					if (settled) return;
+					settled = true;
+					resolve(socket);
+				},
+				(error) => {
+					if (settled) return;
+					settled = true;
+					reject(
+						new Error(error?.message || "Failed to start the desktop shell"),
+					);
+				},
+			);
+		});
+
+		this.pid = `desktop-${Date.now()}`;
+		this.websocket = websocket;
+		this.isConnected = true;
+		this.onConnect?.();
+
+		this.attachAddon = new AttachAddon(websocket);
+		this.terminal.loadAddon(this.attachAddon);
+		this.terminal.unicode.activeVersion = "11";
+
+		this.terminal.focus();
+		void this.fitAndResizeTerminal(true);
+
+		// Control frames only — shell I/O reaches xterm via AttachAddon.
+		websocket.onmessage = (event) => {
+			if (typeof event.data !== "string") return;
+			try {
+				const message = JSON.parse(event.data);
+				if (message?.type === "exit") {
+					this.processExited = true;
+					this.onProcessExit?.(message.data);
+				}
+			} catch {
+				/* not a control frame */
+			}
+		};
+		websocket.onclose = (event) => {
+			this.isConnected = false;
+			this.onDisconnect?.({
+				intentional: this.intentionalClose,
+				processExited: this.processExited,
+				code: event?.code,
+				reason: event?.reason,
+			});
+		};
+		websocket.onerror = (error) => {
+			if (this.intentionalClose || this.processExited) return;
+			console.error("Desktop shell WebSocket error:", error);
+			this.onError?.(error);
+		};
 	}
 
 	/**
@@ -1521,7 +1598,12 @@ export default class TerminalComponent {
 			this.websocket = null;
 		}
 
-		if (this.pid && this.serverMode) {
+		if (
+			this.pid &&
+			this.serverMode &&
+			!this.remoteSsh &&
+			!String(this.pid).startsWith("desktop-")
+		) {
 			try {
 				await new Promise((resolve, reject) => {
 					cordova.plugin.http.sendRequest(

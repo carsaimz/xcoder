@@ -292,8 +292,9 @@ class TerminalManager {
 				? `Terminal ${terminalNumber}`
 				: terminalName;
 
-			// Check if terminal is installed before proceeding
-			if (isServerMode && !isRemoteSsh) {
+			// Check if terminal is installed before proceeding.
+			// Desktop runs the host shell directly — no AXS install.
+			if (isServerMode && !isRemoteSsh && !window.xcoderDesktop) {
 				const installationResult = await this.checkAndInstallTerminal();
 				if (!installationResult.success) {
 					throw new Error(installationResult.error);
@@ -395,7 +396,8 @@ class TerminalManager {
 						if (
 							terminalComponent.serverMode &&
 							!terminalComponent.remoteSsh &&
-							terminalComponent.pid
+							terminalComponent.pid &&
+							!window.xcoderDesktop
 						) {
 							await this.persistTerminalSession(
 								terminalComponent.pid,
