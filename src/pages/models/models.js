@@ -21,6 +21,7 @@ import { findModelFolders, importModelFromFolder } from "lib/ai/modelImport";
 import { setProviderModel } from "lib/ai/providers";
 import { getRoot } from "lib/ai/vshell";
 import appSettings from "lib/settings";
+import FileBrowser from "pages/fileBrowser";
 import helpers from "utils/helpers";
 
 const KINDS = [
@@ -172,26 +173,65 @@ export default function modelsPage() {
 		await downloadWithLoader(entry);
 	}
 
-	/** Copies model files from a workspace folder into the model store. */
+	/**
+	 * Copies model files from the phone's memory into the model store.
+	 * Opens the built-in file browser so the user can pick any folder
+	 * on the device (internal storage, SD card, Download…), then
+	 * imports it directly when it holds config.json or scans it for
+	 * nested model folders. When the browser is unavailable or the
+	 * user cancels, falls back to scanning the current workspace.
+	 */
 	async function importFromFiles() {
-		const root = getRoot();
-		const folders = await findModelFolders(root);
-		if (!folders.length) {
-			toast(
+		let picked = null;
+		try {
+			picked = await FileBrowser(
+				"folder",
+				strings["local models browse info"] ||
+					"Navegue na memória do aparelho e escolha a pasta do modelo (config.json + onnx/)",
+				false,
+			);
+		} catch (error) {
+			// code 0 = user cancelled → try the workspace scan
+			if (error?.code !== 0) {
+				console.warn("file browser unavailable:", error);
+			}
+		}
+		if (picked?.url) {
+			await importFolderCandidates(
+				await findModelFolders(picked.url),
 				strings["local models no folders"] ||
-					"Nenhuma pasta de modelo encontrada. Abra no editor a pasta que contém config.json + onnx/ e tente de novo.",
-				5000,
+					"Nenhuma pasta de modelo encontrada. Escolha a pasta que contém config.json + onnx/ e tente de novo.",
 			);
 			return;
 		}
-		const chosen = await select(
-			strings["local models pick folder"] || "Pasta do modelo",
-			folders.map((folder) => ({
-				value: folder.url,
-				text: folder.name,
-				icon: "folder",
-			})),
+		// fallback: scan the currently opened workspace (old behavior)
+		const root = getRoot();
+		await importFolderCandidates(
+			await findModelFolders(root),
+			strings["local models no folders"] ||
+				"Nenhuma pasta de modelo encontrada. Abra no editor a pasta que contém config.json + onnx/ e tente de novo.",
 		);
+	}
+
+	/** Chooses one candidate folder (skips the chooser for a single
+	 * pick) and imports it, reporting progress through the loader. */
+	async function importFolderCandidates(folders, emptyMessage) {
+		if (!folders?.length) {
+			toast(emptyMessage, 5000);
+			return;
+		}
+		// the picked folder itself is the model — skip the chooser
+		const chosen =
+			folders.length === 1
+				? folders[0].url
+				: await select(
+						strings["local models pick folder"] || "Pasta do modelo",
+						folders.map((folder) => ({
+							value: folder.url,
+							text: folder.name,
+							icon: "folder",
+						})),
+					);
 		if (!chosen) return;
 		const hide = await loader.create(
 			strings["local models importing"] || "Importando modelo…",

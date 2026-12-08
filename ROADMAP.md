@@ -864,6 +864,13 @@ referência.
 - [ ] **Review inline na página do plugin** 💡 Acode #2925 — Botão de
   avaliação direto na página do plugin (upstream #2925) sobre a nossa API de
   ratings.
+- [x] **Importar modelos da memória do aparelho** ✨ issue #21 — O ecrã de
+  modelos locais abre o seletor de pastas do app: navegue até qualquer pasta
+  do telefone (memória interna, cartão SD, Downloads) e importe um modelo
+  transformers.js (config.json + onnx/) sem re-descarregar nada — ficheiros
+  copiados para `xcoder-models/<id>/`, manifest de instalação escrito e
+  modelo registado no catálogo na hora (tipo LLM/STT/TTS e dtype ONNX
+  detetados automaticamente).
 - [ ] **+modelos locais** ✨ — Novos LLM/STT/TTS no catálogo
   (Qwen3/Phi/Gemma novos) com tamanhos 50MB–2GB.
 - [ ] **Filtros por tarefa no catálogo** ✨ — Separadores
@@ -1624,6 +1631,12 @@ Rejected/reverted upstream: #2864, #2526, #2930/#2931 (reverted in
 
 - [ ] **Inline review on plugin page** 💡 Acode #2925 — Direct review
   button on the plugin page (upstream #2925) on top of our ratings API.
+- [x] **Import models from device memory** ✨ issue #21 — The local models
+  screen opens the app's folder picker: browse to any folder on the phone
+  (internal storage, SD card, Downloads) and import a transformers.js model
+  (config.json + onnx/) without re-downloading anything — files copied to
+  `xcoder-models/<id>/`, install manifest written and the model registered
+  in the catalog instantly (LLM/STT/TTS kind and ONNX dtype auto-detected).
 - [ ] **More local models** ✨ — New LLM/STT/TTS in the catalog
   (Qwen3/Phi/Gemma new) sized 50MB–2GB.
 - [ ] **Task filters in the catalog** ✨ — Chat/code/STT/TTS tabs with RAM
