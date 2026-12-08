@@ -134,6 +134,13 @@ jobs:
         working-directory: desktop
         run: node copy-vendor.cjs
 
+      # Boot smoke: runs the real preload.cjs boot inside a fake Electron
+      # renderer (ipcRenderer bridged to services.dispatch) and exercises the
+      # storage calls the app makes during boot. Guards against storage-boot
+      # regressions like the v1.8.53 Windows "File encoding error [{code:5}]".
+      - name: Boot smoke (resolver + File service)
+        run: node scripts/desktop_boot_smoke.cjs
+
       # Windows code signing — only when the repo has the secrets set
       # (WINDOWS_CSC_LINK = base64 PFX, WINDOWS_CSC_KEY_PASSWORD).
       # Without them the artifacts build unsigned (see docs/CODE_SIGNING.md).
@@ -203,6 +210,13 @@ jobs:
       - name: Vendor Cordova plugin JS
         working-directory: desktop
         run: node copy-vendor.cjs
+
+      # Boot smoke: runs the real preload.cjs boot inside a fake Electron
+      # renderer (ipcRenderer bridged to services.dispatch) and exercises the
+      # storage calls the app makes during boot. Guards against storage-boot
+      # regressions like the v1.8.53 Windows "File encoding error [{code:5}]".
+      - name: Boot smoke (resolver + File service)
+        run: node scripts/desktop_boot_smoke.cjs
 
       - name: Build Linux packages
         working-directory: desktop

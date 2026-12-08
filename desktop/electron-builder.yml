@@ -12,6 +12,7 @@ directories:
 files:
   - main.cjs
   - preload.cjs
+  - resolve.cjs
   - services.cjs
   - vendor/**/*
   - app/**/*

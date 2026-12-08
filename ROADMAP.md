@@ -16,7 +16,24 @@
 > contínua com o upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (CHANGELOG lido por completo até a v1.13.5).
 
-## ✅ Resumo v1.8.24 → v1.8.52
+## ✅ Resumo v1.8.24 → v1.8.54
+
+- **v1.8.54 — causa raiz do arranque no PC (Windows) encontrada e corrigida:**
+  «storage is unavailable … File encoding error [{code:5}]» — o código
+  vendido do cordova-plugin-file rejeita QUALQUER URL cujo `split(':')`
+  dê mais de duas partes com `ENCODING_ERR` (código 5) ANTES de chegar
+  ao exec; os URLs com letra de unidade do Windows
+  (`file:///C:/Users/…`) têm esse segundo “:”, por isso TODAS as
+  chamadas de armazenamento falhavam no PC e o app morria no splash
+  (no Linux/macOS o URL tem um só “:”, razão pela qual o desktop só
+  funcionava aí). Um shim `resolveLocalFileSystemURL` no desktop
+  (`desktop/resolve.cjs`) envia as formas que o serviço File entende
+  direitas ao `File → resolveLocalFileSystemURI` e mantém o restante
+  comportamento vendido. Bónus: `applicationDirectory` volta a ser o
+  PAI de `www/` (como `file:///android_asset/` no Android) — os URLs de
+  assets deixam de apontar para `…/app/www/www/` — e um root cdvfile
+  «app» mapeia os recursos empacotados (antes caíam no «root» = pasta
+  pessoal). 16 testes novos; suíte 1621 verde.
 
 - **v1.8.52 — gists, pull requests e servidor LAN no app:** o painel
   Git ganha **Gists** (listar os meus gists, criar gist do ficheiro
@@ -233,7 +250,10 @@ ficam no build Electron/desktop; na app aparecem desativados com a nota
   verificados, corrigidos e marcados como resolvidos (ou apagados se
   duplicados/inválidos) a cada sessão.
 - **Desktop:** paridade das ferramentas no build Electron (desktop.yml)
-  — todas as novas páginas funcionam em Windows/Linux.
+  — todas as novas páginas funcionam em Windows/Linux. *(v1.8.54: causa
+  raiz do arranque mortal no Windows corrigida — URLs `file:///C:/…`
+  deixam de rebentar no check vendido do cordova-plugin-file; assets
+  resolvem no caminho certo.)*
 
 ## ✅ Concluído até a v1.8.23
 
@@ -1017,7 +1037,23 @@ referência.
 > with upstream [Acode](https://github.com/Acode-Foundation/Acode)
 > (their CHANGELOG fully read up to v1.13.5).
 
-## ✅ Summary v1.8.24 → v1.8.52
+## ✅ Summary v1.8.24 → v1.8.54
+
+- **v1.8.54 — root cause of the Windows PC boot crash found and fixed:**
+  "storage is unavailable … File encoding error [{code:5}]" — the vendored
+  cordova-plugin-file www code rejects ANY URI whose `split(':')` yields
+  more than two parts with `ENCODING_ERR` (code 5) BEFORE the exec bridge;
+  Windows drive URLs (`file:///C:/Users/…`) carry that second colon, so
+  EVERY storage call failed and the app died on the splash screen
+  (Linux/macOS URLs keep a single colon — why desktop only worked there).
+  A desktop `resolveLocalFileSystemURL` shim (`desktop/resolve.cjs`) now
+  routes the URI forms the File service understands straight to
+  `File → resolveLocalFileSystemURI` and keeps the vendored behavior for
+  everything else. Bonus: `applicationDirectory` is the PARENT of `www/`
+  again (like Android's `file:///android_asset/`) so asset URLs stop
+  pointing at a nonexistent `…/app/www/www/`, and a dedicated `app`
+  cdvfile root maps packaged resources (they used to fall through to
+  `root` = the home folder). 16 new tests; suite 1621 green.
 
 - **v1.8.52 — gists, pull requests and a LAN server in the app:** the
   Git panel gains **Gists** (list mine, create a gist from the current
@@ -1076,11 +1112,15 @@ with what already ships in the APK and what comes next.
 
 **Next in the port (by value):**
 
-1. **Visual diff editor** (`@codemirror/merge`) — side-by-side/inline
-   diffs before committing and tab-to-tab comparison.
-3. **Keybindings editor** — view/edit shortcuts in the UI (engine ready).
-6. **Multi-root workspaces** — more than one open folder.
-7. **Timeline with diff** — compare saved file versions.
+5. **Multi-root workspaces** — more than one open folder.
+
+**(Done in v1.8.48)** **Visual diff editor** (`@codemirror/merge`) —
+side-by-side/inline diffs (Tools hub, `openDiff` palette command,
+timeline «diff vs current file», diff vs HEAD in the Git panel).
+**(Done in v1.8.48)** **Keybindings editor** — searchable list of every
+registered command with its effective key, tap to rebind (typed combos,
+`Ctrl-K Ctrl-C` chords, empty to unbind), conflict detection, reset to
+defaults and direct JSON editing; `openKeybindings` palette command.
 
 **Mobile limitations (clearly marked):** keyboard chords (Ctrl+K Z),
 alt+drag column selection, desktop extensions and remote debugging stay on

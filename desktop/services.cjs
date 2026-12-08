@@ -139,6 +139,12 @@ function fsRoots() {
                 sdcard: { dir: paths.home, name: "sdcard" },
                 "files-external": { dir: paths.files, name: "files-external" },
                 "cache-external": { dir: paths.cache, name: "cache-external" },
+                // Bundled app resources: the packaged layout is
+                // <desktop>/app/www (main.cjs appRoot()), so the "app" root maps
+                // to the PARENT of www/ exactly like requestAllPaths'
+                // applicationDirectory. Kept last: a portable install nested
+                // under home must still map to the more specific roots above.
+                app: { dir: path.join(paths.appDir, "app"), name: "app" },
         };
 }
 
@@ -313,10 +319,14 @@ function toArrayBuffer(data) {
 async function fileService(action, args) {
         switch (action) {
                 case "requestAllPaths": {
-                        const www = path.join(paths.appDir, "app", "www");
+                        // applicationDirectory is the PARENT of www/ (like Android's
+                        // file:///android_asset/): the app builds ASSETS_DIRECTORY as
+                        // applicationDirectory + "www". Returning the www folder itself
+                        // made every asset URL point at a nonexistent .../app/www/www.
+                        const appBase = path.join(paths.appDir, "app");
                         const withSlash = (p) => realUrl(p, true);
                         return {
-                                applicationDirectory: withSlash(www),
+                                applicationDirectory: withSlash(appBase),
                                 applicationStorageDirectory: withSlash(paths.userData),
                                 dataDirectory: withSlash(paths.files),
                                 cacheDirectory: withSlash(paths.cache),
@@ -1712,7 +1722,9 @@ module.exports = {
         setPaths,
         errorCodeOf,
         execErrorPayload,
-        resolveShellCommand,
+        // exported for unit tests (tests/unit/desktopFileResolver.test.js)
+        toRealPath,
+        fsNameFor,
         paths: (app) => ({
                 userData: app.getPath("userData"),
                 files: path.join(app.getPath("userData"), "files"),
