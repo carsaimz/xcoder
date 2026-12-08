@@ -22,6 +22,10 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 - Gradle cache + 3-attempt retry around every cordova build step (Maven Central 429)
 - Keep en-us/pt-br tab indentation — only the 2 new download keys (formatting noise reverted)
 
+### Fixed
+- **Import buttons were invisible** (regression fix for the same #21 flow): `renderImportRow()` inserted the row with `$filters.after($row)` while `$filters` was still detached (the body JSX had not been assembled yet), and `Element.after()` is a silent no-op on a node without a parent — so "Baixar via link" / "Importar arquivos" never appeared anywhere. The row is now part of the body JSX, the buttons stretch full-width for visibility, and a happy-dom regression test renders the real page and asserts the buttons are attached to the document plus the full device-import flow through the real click handler (3 new tests).
+
+
 ## [1.8.57] - 2026-12-07
 
 

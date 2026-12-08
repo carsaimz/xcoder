@@ -91,6 +91,11 @@ export default function modelsPage() {
 
 	const $tabs = <div className="models-tabs"></div>;
 	const $filters = <div className="models-filters"></div>;
+	// NB: the import row MUST be part of the body JSX below. Inserting it
+	// with $filters.after() before the body is assembled is a silent no-op
+	// (Element.after() does nothing on a node without a parentNode), which
+	// is exactly why the import buttons were invisible on device.
+	const $importRow = <div className="models-import-row"></div>;
 	const $storage = <div className="models-storage"></div>;
 	const $list = <div className="main list models-list"></div>;
 
@@ -112,6 +117,7 @@ export default function modelsPage() {
 			</p>
 			{$tabs}
 			{$filters}
+			{$importRow}
 			{$storage}
 			{$list}
 		</div>
@@ -122,8 +128,7 @@ export default function modelsPage() {
 
 	/** Buttons: baixar via link + importar arquivos do aparelho. */
 	function renderImportRow() {
-		const $row = <div className="models-import-row"></div>;
-		$row.append(
+		$importRow.append(
 			<button className="models-import-btn" onclick={importByLink}>
 				<span className="icon link"></span>
 				{strings["local models import link"] || "Baixar via link"}
@@ -133,7 +138,6 @@ export default function modelsPage() {
 				{strings["local models import files"] || "Importar arquivos"}
 			</button>,
 		);
-		$filters.after($row);
 	}
 
 	/** Adds a Hugging Face model by link and offers to download it now. */
