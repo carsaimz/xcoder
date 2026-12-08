@@ -9,6 +9,12 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.59] - 2026-12-08
+
+### Fixed
+- Import buttons never rendered — row was inserted with $filters.after() on a detached node (silent no-op per DOM spec)
+
+
 ## [1.8.58] - 2026-12-08
 
 ### Added
