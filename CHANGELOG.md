@@ -12,10 +12,15 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 ## [1.8.58] - 2026-12-08
 
 ### Added
-- **Import local models from the phone's memory** (`pages/models/models.js` + `lib/ai/modelImport.js`, closes #21): the "Import from device" flow on the Local models screen now opens the built-in file browser so the user can pick ANY folder on the device (internal storage, SD card, Downloads…) — the picked folder imports directly when it holds config.json, otherwise it is scanned for nested model folders; when the browser is unavailable or cancelled the flow falls back to scanning the opened workspace. Imported files are copied into `xcoder-models/<id>/` preserving the runtime layout, the install manifest is written and the model joins the catalog immediately (LLM/STT/TTS kind detected from config.json model_type and ONNX dtype from file names). 10 new i18n keys across all 31 languages.
+- Import local models from the phone's memory (folder picker on the Local models screen, closes #21); roadmap marks device-model import done; 10 i18n keys x31 languages, 9 new tests
 
-### Tests
-- 9 new unit tests: device folder scan (picked folder itself, nested model folders, .git/node_modules skips, depth guard), full import (file copy layout, `_manifest.json` proof, custom-model registration), config.json guard, speech task detection, id dedup and kind/dtype detection helpers.
+### Fixed
+- Export resolveShellCommand — 5 desktopShellCommand tests failed with TypeError (function existed but was missing from module.exports); suite now fully green (1636 passing)
+- File:///C:/ resolve, native shell terminal, OS Downloads; fix(android): device Download section; ci: gradle cache+retry (v1.8.53)
+
+### Maintenance
+- Gradle cache + 3-attempt retry around every cordova build step (Maven Central 429)
+- Keep en-us/pt-br tab indentation — only the 2 new download keys (formatting noise reverted)
 
 ## [1.8.57] - 2026-12-07
 
