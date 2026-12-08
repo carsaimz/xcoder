@@ -1725,6 +1725,8 @@ module.exports = {
         // exported for unit tests (tests/unit/desktopFileResolver.test.js)
         toRealPath,
         fsNameFor,
+        // exported for unit tests (tests/unit/desktopShellCommand.test.js)
+        resolveShellCommand,
         paths: (app) => ({
                 userData: app.getPath("userData"),
                 files: path.join(app.getPath("userData"), "files"),
