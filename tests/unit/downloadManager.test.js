@@ -106,6 +106,28 @@ describe("downloadManager.defaultDownloadDir", () => {
                 delete globalThis.DATA_STORAGE;
                 expect(defaultDownloadDir()).toBe("Download");
         });
+
+        test("desktop lands in the OS Downloads folder (v1.8.53)", () => {
+                globalThis.DATA_STORAGE = "file:///data/user/0/app/files";
+                globalThis.window = Object.assign(globalThis.window || {}, {
+                        xcoderDesktop: true,
+                        cordova: {
+                                file: {
+                                        downloadsDirectory: "file:///C:/Users/me/Downloads/",
+                                },
+                        },
+                });
+                try {
+                        // Desktop convention: straight into the OS Downloads
+                        // folder (no app subfolder), exactly like a browser.
+                        expect(defaultDownloadDir()).toBe(
+                                "file:///C:/Users/me/Downloads/",
+                        );
+                } finally {
+                        delete globalThis.window.xcoderDesktop;
+                        delete globalThis.window.cordova;
+                }
+        });
 });
 
 describe("downloadManager.downloadUrl (fetch fallback)", () => {

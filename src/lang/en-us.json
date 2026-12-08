@@ -2388,6 +2388,8 @@
 	"cmd:copyActivePath": "Copy File Path",
 	"cmd:revertActiveFile": "Revert File",
 	"downloads folder": "Downloads",
+	"downloads app folder": "App Download folder",
+	"downloads device folder": "Device Download folder",
 	"downloads empty": "Nothing here yet — files saved by Sketch2Code, Icon Studio, Scraper and downloads land in this folder.",
 	"downloads open": "Open in editor",
 	"downloads copy path": "Copy path",
