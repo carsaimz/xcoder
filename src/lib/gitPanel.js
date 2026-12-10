@@ -5,7 +5,7 @@ import Url from "utils/Url";
 /**
  * Git panel logic — built on top of the local snapshot VCS stored in
  * `.xcoder/vcs.json` inside the workspace, plus prepared git/gh commands
- * for real environments (Termux/desktop).
+ * for real environments (Termux).
  */
 
 const VCS_DIR = ".xcoder";
@@ -190,7 +190,7 @@ export async function restore(id) {
 }
 
 /**
- * Prepared git/gh commands for a real terminal (Termux or desktop).
+ * Prepared git/gh commands for a real terminal (Termux).
  * @param {string} remoteUrl e.g. https://github.com/user/repo.git
  * @param {string} message default commit message
  * @returns {Array<{label: string, command: string}>}

@@ -142,9 +142,7 @@
 
       if (!hasES6) {
         setStartupMessage(
-          isDesktop()
-            ? "XCoder requires a modern runtime. Please reinstall XCoder."
-            : "XCoder requires a modern browser. Please update Android System WebView or Chrome."
+          "XCoder requires a modern browser. Please update Android System WebView or Chrome."
         );
       }
 
@@ -171,15 +169,7 @@
         return /android/i.test(navigator.userAgent || "");
       }
 
-      function isDesktop() {
-        return /electron/i.test(navigator.userAgent || "");
-      }
-
       function updateHint() {
-        if (isDesktop()) {
-          return "Please reinstall XCoder or report the issue at " +
-            "github.com/carsaimz/xcoder/issues.";
-        }
         if (isAndroidLike()) {
           return "Update Android System WebView or Chrome and restart.";
         }

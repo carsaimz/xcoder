@@ -1155,7 +1155,7 @@ fileSelection.onSelectionChange(renderSelection);
  * @param {MouseEvent} [e]
  */
 function handleClick(type, uri, name, $target, e) {
-	// selection mode (touch) or ctrl/shift modifiers (desktop):
+	// selection mode (touch) or ctrl/shift modifiers (keyboard):
 	// taps select rows instead of opening files — VS Code behaviour
 	if (fileSelection.isSelectionMode()) {
 		fileSelection.toggle(uri);

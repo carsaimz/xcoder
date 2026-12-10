@@ -204,7 +204,7 @@ export function encode(text, charset) {
 // "get-available-encodings" answer arrives. Mirrors the Android plugin's
 // shape: { [canonicalName]: { label, aliases, name } }. Keeps boot alive and
 // the encoding picker usable on platforms where the native list is
-// unavailable (e.g. desktop builds before the runtime answers).
+// unavailable before the runtime answers.
 const DEFAULT_ENCODINGS = {
 	"UTF-8": {
 		label: "Unicode (UTF-8)",

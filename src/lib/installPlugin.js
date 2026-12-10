@@ -470,7 +470,7 @@ function downloadPlugin(url, loaderDialog) {
 	}
 	// cordova http plugin for others (native transport, no CORS limits),
 	// with a plain fetch fallback for environments without the plugin
-	// (desktop builds, stripped webviews).
+	// (stripped webviews).
 	return new Promise((resolve, reject) => {
 		cordova.plugin.http.sendRequest(
 			url,

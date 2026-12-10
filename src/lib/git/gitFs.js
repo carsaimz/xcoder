@@ -6,8 +6,8 @@
  * URLs through `fsOperation`. This adapter presents a VIRTUAL POSIX
  * root ("/") bound to the workspace url and maps every path onto the
  * real fsOperation url — a real `.git` directory then lives inside the
- * opened project folder, the same repo the desktop build sees on disk
- * and the AI terminal commands operate on.
+ * opened project folder, the same repo the AI terminal commands operate
+ * on.
  *
  * Why virtual: isomorphic-git path-normalises every fs path
  * (`file:///a` would collapse to `file:/a`), so real URLs must never

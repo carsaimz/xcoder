@@ -194,7 +194,7 @@ export async function httpFetchDetailed(url, options = {}) {
 	}
 	return withHardTimeout(
 		(async () => {
-			// desktop fallback: the browser may answer the cross-origin
+			// fetch fallback: the browser may answer the cross-origin
 			// request opaquely — headers then stay empty and the analyzer
 			// falls back to HTML-only fingerprints
 			const response = await fetch(url, { headers });

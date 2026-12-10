@@ -18,23 +18,6 @@
 
 ## ✅ Resumo v1.8.24 → v1.8.54
 
-- **v1.8.54 — causa raiz do arranque no PC (Windows) encontrada e corrigida:**
-  «storage is unavailable … File encoding error [{code:5}]» — o código
-  vendido do cordova-plugin-file rejeita QUALQUER URL cujo `split(':')`
-  dê mais de duas partes com `ENCODING_ERR` (código 5) ANTES de chegar
-  ao exec; os URLs com letra de unidade do Windows
-  (`file:///C:/Users/…`) têm esse segundo “:”, por isso TODAS as
-  chamadas de armazenamento falhavam no PC e o app morria no splash
-  (no Linux/macOS o URL tem um só “:”, razão pela qual o desktop só
-  funcionava aí). Um shim `resolveLocalFileSystemURL` no desktop
-  (`desktop/resolve.cjs`) envia as formas que o serviço File entende
-  direitas ao `File → resolveLocalFileSystemURI` e mantém o restante
-  comportamento vendido. Bónus: `applicationDirectory` volta a ser o
-  PAI de `www/` (como `file:///android_asset/` no Android) — os URLs de
-  assets deixam de apontar para `…/app/www/www/` — e um root cdvfile
-  «app» mapeia os recursos empacotados (antes caíam no «root» = pasta
-  pessoal). 16 testes novos; suíte 1621 verde.
-
 - **v1.8.52 — gists, pull requests e servidor LAN no app:** o painel
   Git ganha **Gists** (listar os meus gists, criar gist do ficheiro
   ativo público/secreto, guardar ficheiros do gist no projeto com
@@ -121,8 +104,7 @@
   menu da pré-visualização fica só com Console/SEO (sem handoff); paleta
   de comandos, diff, quick tools e outros portos VS Code continuam;
   **sticky scroll PORTADO** (assinaturas dos escopos fixas no topo ao
-  rolar, definição «Sticky scroll», 31 idiomas); lockfile corrigido
-  (Desktop falhava em `npm ci`).
+  rolar, definição «Sticky scroll», 31 idiomas); lockfile corrigido.
 - **v1.8.45 — ferramentas internas de volta + canal beta (revertido na
   v1.8.48):** Inspector
   corrigido (`node.getBoundingClientRect` na raiz da árvore —
@@ -216,10 +198,8 @@ stream (stdout/stderr) com código de saída, buffer limitado; comandos
 contra o último commit no painel Git (ação «Diff vs HEAD» por ficheiro).
 
 **Limitações mobile (marcação clara):** atalhos compostos (Ctrl+K Z),
-seleção de coluna por alt+drag, extensões de desktop e depuração remota
-ficam no build Electron/desktop; na app aparecem desativados com a nota
-«apenas desktop», e o site documenta a diferença na secção
-«Desktop vs mobile».
+seleção de coluna por alt+drag e depuração remota não estão disponíveis
+na app e aparecem desativados com a nota respetiva.
 
 ## 🎯 Próximo — v1.8.44+
 
@@ -249,32 +229,18 @@ ficam no build Electron/desktop; na app aparecem desativados com a nota
 - **Processo de issues:** bugs reportados nos issues do GitHub são
   verificados, corrigidos e marcados como resolvidos (ou apagados se
   duplicados/inválidos) a cada sessão.
-- **Desktop:** paridade das ferramentas no build Electron (desktop.yml)
-  — todas as novas páginas funcionam em Windows/Linux. *(v1.8.54: causa
-  raiz do arranque mortal no Windows corrigida — URLs `file:///C:/…`
-  deixam de rebentar no check vendido do cordova-plugin-file; assets
-  resolvem no caminho certo.)*
+
 
 ## ✅ Concluído até a v1.8.23
 
-- **v1.8.23 — git real + multiselecção + assinatura Windows:** o painel
+- **v1.8.23 — git real + multiselecção:** o painel
   Source Control agora corre git de verdade (isomorphic-git) na pasta
   do projecto — init, stage/unstage/discard, commit, histórico com
   checkout, branches (criar/trocar/eliminar), push/pull/fetch/clone e
   ahead/behind; credential manager estilo VS Code (token da sessão
   automático, PAT de reserva); `git` completo no terminal da IA com
   sincronização bidirecional (painel ⇄ terminal); multiselecção no
-  Explorador (Ctrl/Shift, toque + acções em massa, colar em lote);
-  assinatura de código Windows condicionada a segredos com guia em
-  `docs/CODE_SIGNING.md`.
-- **v1.8.20 — menu nativo no desktop:** barra de menus Arquivo/Editar/
-  Visualizar/Terminal/Ajuda (zoom persistente, verificar atualizações,
-  Sobre) com a ponte `lib/desktopMenu.js` para os mesmos comandos do app,
-  preservando atalhos remapeados.
-- **v1.8.19 — versão para PC:** Windows (setup NSIS + portátil) e Linux
-  (AppImage + .deb) publicados em cada release; shell Electron com camada
-  de compatibilidade Cordova (fs, sdcard, system, terminal real, deep
-  links).
+  Explorador (Ctrl/Shift, toque + acções em massa, colar em lote).
 - **v1.8.18 — login só pelo site:** login/GitHub saem do app e voltam via
   deep link; chips compactos das ferramentas da IA; revisão de i18n.
 - **v1.8.17 — IA com terminal real + Explorador que nunca fica sem
@@ -1046,22 +1012,6 @@ referência.
 
 ## ✅ Summary v1.8.24 → v1.8.54
 
-- **v1.8.54 — root cause of the Windows PC boot crash found and fixed:**
-  "storage is unavailable … File encoding error [{code:5}]" — the vendored
-  cordova-plugin-file www code rejects ANY URI whose `split(':')` yields
-  more than two parts with `ENCODING_ERR` (code 5) BEFORE the exec bridge;
-  Windows drive URLs (`file:///C:/Users/…`) carry that second colon, so
-  EVERY storage call failed and the app died on the splash screen
-  (Linux/macOS URLs keep a single colon — why desktop only worked there).
-  A desktop `resolveLocalFileSystemURL` shim (`desktop/resolve.cjs`) now
-  routes the URI forms the File service understands straight to
-  `File → resolveLocalFileSystemURI` and keeps the vendored behavior for
-  everything else. Bonus: `applicationDirectory` is the PARENT of `www/`
-  again (like Android's `file:///android_asset/`) so asset URLs stop
-  pointing at a nonexistent `…/app/www/www/`, and a dedicated `app`
-  cdvfile root maps packaged resources (they used to fall through to
-  `root` = the home folder). 16 new tests; suite 1621 green.
-
 - **v1.8.52 — gists, pull requests and a LAN server in the app:** the
   Git panel gains **Gists** (list mine, create a gist from the current
   file public/secret, save gist files into the project with instant
@@ -1130,10 +1080,8 @@ registered command with its effective key, tap to rebind (typed combos,
 defaults and direct JSON editing; `openKeybindings` palette command.
 
 **Mobile limitations (clearly marked):** keyboard chords (Ctrl+K Z),
-alt+drag column selection, desktop extensions and remote debugging stay on
-the Electron/desktop build; in the app they show as disabled with a
-«desktop only» note, and the site documents the difference in its
-«Desktop vs mobile» section.
+alt+drag column selection and remote debugging are not available in the
+app and show as disabled with the corresponding note.
 
 ## 🎯 Next — v1.8.44+
 
@@ -1161,20 +1109,17 @@ the Electron/desktop build; in the app they show as disabled with a
 - **Issues process:** bugs reported in the GitHub issues are verified,
   fixed and marked resolved (or deleted when duplicates/invalid) every
   session.
-- **Desktop:** tool parity on the Electron build (desktop.yml) — all
-  new pages work on Windows/Linux.
 
 ## ✅ Done through v1.8.23
 
-- **v1.8.23 — real git + multi-select + Windows signing:** the Source
+- **v1.8.23 — real git + multi-select:** the Source
   Control panel now runs real git (isomorphic-git) inside the project
   folder — init, stage/unstage/discard, commit, history with checkout,
   branches (create/switch/delete), push/pull/fetch/clone and
   ahead/behind; VS Code-style credential manager (session token used
   automatically, PAT fallback); full `git` in the AI terminal with
   two-way sync (panel ⇄ terminal); Explorer multi-select (Ctrl/Shift,
-  touch selection + bulk actions, multi-item paste); Windows code
-  signing gated on secrets with the guide in `docs/CODE_SIGNING.md`.
+  touch selection + bulk actions, multi-item paste).
 - **v1.8.17 — AI with a real terminal + an Explorer with no dead end:**
   the agent opens/closes the (Alpine) Terminal and runs real commands
   (apk/git/node/python/npm/curl/builds), waiting for completion and

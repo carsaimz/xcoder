@@ -317,7 +317,7 @@ async function openSite(site) {
 	$iframe.src = "about:blank";
 
 	// best-effort framing probe: the native HTTP client reads response
-	// headers without CORS; desktop fetch may be opaque (probe fails →
+	// headers without CORS; plain fetch may be opaque (probe fails →
 	// we still try the iframe)
 	let policy = { blocked: false, reason: "" };
 	try {
@@ -379,7 +379,7 @@ async function openNative() {
 		});
 		await nativeSession.loadURL(currentSite.url);
 	} catch (error) {
-		// native webview unavailable (e.g. desktop) — system browser
+		// native webview unavailable — system browser
 		console.error(error);
 		openExternal();
 	}

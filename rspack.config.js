@@ -14,7 +14,7 @@ const { rspack } = require('@rspack/core');
  * build/build/icons.ttf (404) and every icon-font glyph went blank app-wide
  * (welcome page, editor header/quickTools, floating windows, file tree) on
  * every platform. Sibling-relative `url(icons.ttf)` is correct everywhere:
- * Android asset server, desktop file://, dev server — assets and CSS are
+ * Android asset server, dev server — assets and CSS are
  * emitted into the same directory (assetModuleFilename '[name][ext]').
  *
  * Runs on every emit (build, watch, all CI workflows — they all use this

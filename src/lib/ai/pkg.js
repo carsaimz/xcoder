@@ -329,7 +329,7 @@ export function cmdGh() {
 			"  1. open the Git sidebar app",
 			"  2. set the remote URL (globe icon)",
 			"  3. tap any prepared command (git push, gh pr create, gh release) to copy it",
-			"  4. paste it into Termux or a desktop terminal",
+			"  4. paste it into Termux",
 		].join("\n"),
 	};
 }

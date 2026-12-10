@@ -48,7 +48,6 @@ import applySettings from "lib/applySettings";
 import checkFiles from "lib/checkFiles";
 import { canSaveFile } from "lib/commands";
 import config from "lib/config";
-import initDesktopMenu from "lib/desktopMenu";
 import EditorFile from "lib/editorFile";
 import EditorManager from "lib/editorManager";
 import fileIcons from "lib/fileIcons";
@@ -231,7 +230,6 @@ async function onDeviceReady() {
 	// Expose the same API under the Acode global so plugins built for the
 	// Acode store run unmodified (lib/acodeCompat.js).
 	ensureAcodeCompat(xcoder);
-	initDesktopMenu();
 	ensureAceCompatApi();
 
 	if (Number.isInteger(window.ANDROID_SDK_INT) && window.ANDROID_SDK_INT < 33) {

@@ -1,7 +1,7 @@
 /**
  * Explorer multi-selection store (VS Code-like).
  *
- * Ctrl/Shift-click on desktop and the "Select" context-menu action on
+ * Ctrl/Shift-click with a keyboard and the "Select" context-menu action on
  * touch enter selection mode; taps then toggle rows instead of opening
  * files and the context menu becomes a batch actions menu (copy, cut,
  * delete, open…). The explorer tree reads the state to highlight rows.

@@ -27,10 +27,3 @@ tsconfig.tsbuildinfo
 # generated build artifacts (copied from src/res/libs by utils/config.js)
 /www/res
 /www/browser
-
-# desktop build outputs (generated)
-desktop/node_modules/
-desktop/vendor/
-desktop/app/
-desktop/release/
-desktop/cert.pfx

@@ -19,8 +19,6 @@ import "./downloads.scss";
  *   transports). Native system downloads (APK updates via DownloadManager)
  *   go to the PUBLIC device Download folder — reachable through the
  *   device-folder toolbar button.
- *   Desktop — the OS Downloads folder (v1.8.53), the same one the browser
- *   uses; in-app downloads land there too.
  *
  * This page surfaces all of it inside the app: folder navigation,
  * size/date, open-in-editor and delete.
@@ -31,11 +29,10 @@ const t = (key, fallback) => strings[key] || fallback;
 /**
  * Public device Download folder — the Android system DownloadManager writes
  * here (APK updates etc.), while fetch-based downloads land in the app
- * private DATA_STORAGE/Download. Empty string when unavailable (desktop).
+ * private DATA_STORAGE/Download. Empty string when unavailable.
  * @returns {string}
  */
 function deviceDownloadDir() {
-	if (window.xcoderDesktop) return "";
 	const root = window.cordova?.file?.externalRootDirectory;
 	return root ? Url.join(root, "Download") : "";
 }

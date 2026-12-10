@@ -15,8 +15,8 @@ const pendingIntents = [];
  * @param {Intent} intent
  */
 export default async function HandleIntent(intent) {
-	// Desktop's get-cordova-intent resolves to null when no deep link was
-	// passed at launch — a default parameter wouldn't catch null, so coerce
+	// get-cordova-intent may resolve to null when no deep link was passed
+	// at launch — a default parameter wouldn't catch null, so coerce
 	// explicitly (a null intent must be a no-op, never a TypeError).
 	intent = intent || {};
 	// (The native preview's Inspect/Scrape/Analyze hand-off was removed

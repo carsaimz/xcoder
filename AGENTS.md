@@ -1,6 +1,6 @@
 # XCoder
 
-XCoder (`com.carsaimz.xcoder`, fork do Acode, MIT) — editor offline-first para Android (Cordova) + IDE web + app desktop Electron. CodeMirror 6, terminal Alpine via proot, LSP, agente IA em `src/lib/ai/`. `package.json` é a fonte da versão (`1.8.21`); `config.xml` sincroniza via `utils/config.js`.
+XCoder (`com.carsaimz.xcoder`, fork do Acode, MIT) — editor offline-first para Android (Cordova) + IDE web. CodeMirror 6, terminal Alpine via proot, LSP, agente IA em `src/lib/ai/`. `package.json` é a fonte da versão (`1.8.21`); `config.xml` sincroniza via `utils/config.js`.
 
 > Todos os comandos a partir da raiz do repo (pasta com `package.json`). Node 18+ (CI usa 20), Java 17, Android SDK API 36, Gradle 8.x.
 
@@ -21,7 +21,6 @@ npm run lang:check          # cobre traduções + node wiki/checkWikiBilingual.m
 - `npm run dev` — `utils/scripts/dev.js`: servidor HTTPS (cert auto-assinado, fallback HTTP sem `openssl`) + `rspack --watch` + `cordova run android` + watcher de `src/plugins/` + reload via WebSocket.
 - Web bundle sem Android: `npx rspack --mode development` (sempre com `node utils/config.js p|d` antes — ver "efeitos laterais").
 - APK debug: `npm run build` / `npm run build d` → `platforms/android/app/build/outputs/apk/debug/app-debug.apk`. Release: `npm run build p` (APK) / `npm run build p bundle` (AAB). `utils/scripts/build.sh` = `config.js` + `rspack` + `cordova build`.
-- Desktop: `node utils/config.js p && npx rspack --mode production`, depois `cd desktop && npm install && node copy-vendor.cjs && npx electron-builder --win nsis portable` (ou `--linux AppImage deb`).
 - Traduções: `npm run lang add|remove|search|update` (`utils/lang.js`), base `src/lang/en-us.json`.
 
 CI (`.github/workflows/ci.yml`): `ci --legacy-peer-deps -> biome check -> typecheck -> test -> check-plugin-refs -> lang:check -> wiki bilingual -> typos -> build prod`. O Biome no CI é **blocking** (o `|| true` foi removido) — drift de formatação quebra o CI: roda `npm run check` antes de commitar.
@@ -34,7 +33,6 @@ CI (`.github/workflows/ci.yml`): `ci --legacy-peer-deps -> biome check -> typech
 - **JSX-like:** JSX de `html-tag-js` dentro de `.js/.ts` (ex: `<span .../>`) processado por `utils/custom-loaders/html-tag-jsx-loader.js` antes do SWC. Não é React — sem JSX runtime, sem TSX real; `tsx: false` no SWC.
 - **Cordova nativo (vendored):** `src/plugins/*` (terminal, proot, server, sftp/ftp, sdcard, websocket...) instalados por `utils/setup.js` via `cordova plugin add ./src/plugins/<dir>` (`file:` no `package.json`). `config.xml` tem hooks `before_prepare/after_prepare` (`hooks/restore-cordova-resources.js`, `modify-java-files.js`, `post-process.js`) que fazem patch em `platforms/android` gerado — não edites `platforms/` à mão.
 - **AI:** `src/lib/ai/agent.js|client.js|providers.js|tools.js|terminalTool.js|vshell.js|...`. Janela 24 mensagens, outputs clampados — não reenvies histórico completo em nenhum novo loop.
-- **Desktop (`desktop/`):** `desktop/package.json` (`xcoder-desktop`, Electron, `private`, sem scripts de teste — `main.cjs|preload.cjs|services.cjs` = shim Cordova: `file/sdcard/system/Executor` → Node/Electron). Terminal usa a shell real (bash/PowerShell), não Alpine/proot. `utils/config.js` sincroniza a versão com a raiz (não edites à mão).
 
 ## Armadilhas
 
@@ -47,7 +45,6 @@ CI (`.github/workflows/ci.yml`): `ci --legacy-peer-deps -> biome check -> typech
 - **Ícones:** fonte IcoMoon (`svg:` prefix, `utils/code-editor-icon.icomoon.json` → `src/res/icons/icons.ttf`). Ícones específicos de plugin **não** entram na fonte do editor.
 - **Segurança/privacidade:** sem telemetria; login só no site via deep link `xcoder://` (auth/GitHub), nunca credenciais no app. `google-services.json` está no repo — não adiciones segredos novos sem pensar.
 - **Comentários `<!-- -- -->` em XML:** `--` dentro de comentário XML quebra o parser expat do Cordova (`No platforms added`) — escrever por extenso.
-- **`package-lock.json` vs `desktop/package-lock.json`:** são subprojetos separados; `npm audit`/bump no root não cobre o desktop.
 - **Binários grandes no repo:** assets do proot (`.so`/Alpine por arquitectura — ~20 MB no total), fontes em `src/res/fonts/`, `utils/code-editor-icon.icomoon.json` (946 KB). Não os delete; se o tamanho do repo incomodar (clone fresco lento), considerar Git LFS — exige migração de histórico, não fazer às pressas.
 - **Churn fantasma de line endings:** `core.autocrlf=true` no Windows + Biome gravando LF: depois de `npm run check` muitos ficheiros mudam só o EOL — no commit vira no-op (o git normaliza para LF). Commitar só o diff real.
 
