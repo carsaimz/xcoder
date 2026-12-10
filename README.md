@@ -157,9 +157,6 @@ escolha a execução mais recente e baixe o artefato.
 
 ## 📸 Capturas de tela
 
-Cards bilingues com capturas reais do app — terminal Alpine, Git/GitHub,
-editor de código e agente de IA. As imagens originais e versões prontas para
-Play Store/site ficam em [`docs/screenshots/`](docs/screenshots).
 
 <div align="center">
   <img src="docs/screenshots/terminal-alpine.png" alt="Real Alpine Linux terminal / Terminal Alpine Linux real" width="48%" />
@@ -397,10 +394,6 @@ every push — open the
 pick the latest run and download the artifact.
 
 ## 📸 Screenshots
-
-Bilingual cards with real app captures — Alpine terminal, Git/GitHub, code
-editor and AI agent. The source images and Play Store/site variants are kept in
-[`docs/screenshots/`](docs/screenshots).
 
 <div align="center">
   <img src="docs/screenshots/terminal-alpine.png" alt="Real Alpine Linux terminal / Terminal Alpine Linux real" width="48%" />
