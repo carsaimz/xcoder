@@ -155,18 +155,18 @@ abra o
 escolha a execução mais recente e baixe o artefato.
 
 
-<!-- Capturas de tela: assim que as imagens ficarem prontas, salve-as em
-docs/screenshots/ e descomente o bloco abaixo (e espelhe na seção em inglês).
-
 ## 📸 Capturas de tela
 
-<p align="center">
-  <img src="docs/screenshots/editor.png" width="270" alt="Editor de código" />
-  <img src="docs/screenshots/agente-ia.png" width="270" alt="Agente de IA" />
-  <img src="docs/screenshots/terminal.png" width="270" alt="Terminal Linux" />
-</p>
+Cards bilingues com capturas reais do app — terminal Alpine, Git/GitHub,
+editor de código e agente de IA. As imagens originais e versões prontas para
+Play Store/site ficam em [`docs/screenshots/`](docs/screenshots).
 
--->
+<div align="center">
+  <img src="docs/screenshots/terminal-alpine.png" alt="Real Alpine Linux terminal / Terminal Alpine Linux real" width="48%" />
+  <img src="docs/screenshots/git-github.png" alt="Git and GitHub integration / Integração com Git e GitHub" width="48%" />
+  <img src="docs/screenshots/editor-html.png" alt="Code editor / Editor de código" width="48%" />
+  <img src="docs/screenshots/chat-agent.png" alt="AI agent with full tools / Agente de IA com ferramentas completas" width="48%" />
+</div>
 
 ## 🛠️ Build
 
@@ -396,18 +396,18 @@ every push — open the
 [Debug APK workflow](https://github.com/carsaimz/xcoder/actions/workflows/debug.yml),
 pick the latest run and download the artifact.
 
-<!-- Screenshots: once the images are ready, save them in docs/screenshots/
-and uncomment the block below (and mirror it in the Portuguese section).
-
 ## 📸 Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/editor.png" width="270" alt="Code editor" />
-  <img src="docs/screenshots/ai-agent.png" width="270" alt="AI agent" />
-  <img src="docs/screenshots/terminal.png" width="270" alt="Linux terminal" />
-</p>
+Bilingual cards with real app captures — Alpine terminal, Git/GitHub, code
+editor and AI agent. The source images and Play Store/site variants are kept in
+[`docs/screenshots/`](docs/screenshots).
 
--->
+<div align="center">
+  <img src="docs/screenshots/terminal-alpine.png" alt="Real Alpine Linux terminal / Terminal Alpine Linux real" width="48%" />
+  <img src="docs/screenshots/git-github.png" alt="Git and GitHub integration / Integração com Git e GitHub" width="48%" />
+  <img src="docs/screenshots/editor-html.png" alt="Code editor / Editor de código" width="48%" />
+  <img src="docs/screenshots/chat-agent.png" alt="AI agent with full tools / Agente de IA com ferramentas completas" width="48%" />
+</div>
 
 ## 🛠️ Build
 
