@@ -77,16 +77,6 @@ profissionais por cima do editor que você conhece:
 - 🚫 **Zero anúncios** — nenhum recurso bloqueado, nada para desbloquear;
 - 🌍 **30 idiomas de interface**, com português como padrão de fallback.
 
-## 🔎 Sobre o nome
-
-Pesquisou "xcoder" e caiu aqui? Este é o **XCoder** — o editor de código para
-Android (fork do Acode), open source, mantido por
-[@carsaimz](https://github.com/carsaimz). Não temos relação com o **aiXcoder**
-(modelo de IA para código), com o **Xcode** da Apple, com o wrapper **Ruby
-`xcoder`**, com ferramentas de modding da Supercell nem com o
-[**xcoder-ide**](https://github.com/carsaimz/xcoder-ide) — outro projeto, em
-Kotlin, do mesmo autor, com a mesma pegada de nome.
-
 ## ✨ Destaques
 
 - 🤖 **Assistente de IA com agentes e subagentes** — traga sua própria chave
@@ -343,16 +333,6 @@ editor you know:
   replace across files;
 - 🚫 **Zero ads** — no feature is locked, nothing to unlock;
 - 🌍 **30 UI languages**, with Portuguese as fallback.
-
-## 🔎 About the name
-
-Searched for "xcoder" and landed here? This is **XCoder** — the Android code
-editor (an Acode fork), open source, maintained by
-[@carsaimz](https://github.com/carsaimz). We have no relation to **aiXcoder**
-(the AI code model), Apple's **Xcode**, the Ruby `xcoder` wrapper, Supercell
-modding tools or
-[**xcoder-ide**](https://github.com/carsaimz/xcoder-ide) — a separate Kotlin
-project by the same author with a similar name.
 
 ## ✨ Highlights
 

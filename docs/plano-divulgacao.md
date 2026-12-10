@@ -116,18 +116,3 @@ conversão deles é a mais barata que existe.
 | Downloads por release | API de releases / site | crescer semana a semana |
 | Estrelas | repo | +50 em 90 dias |
 | Instalações ativas | verificador de atualizações (opcional) | tendência de alta |
-
-## Decisões de nome em aberto (requerem decisão do dono)
-
-A pesquisa por "xcoder" hoje retorna aiXcoder-7B (2k+ estrelas), um wrapper
-Ruby, ferramentas de modding e o `xcoder-ide` antes deste projeto. Mitigado em
-parte com a seção "Sobre o nome" do README + descrição/topics. Opções de
-longo prazo, em ordem de esforço:
-
-1. **Manter o nome** e vencer por SEO de longo prazo (artigos, F-Droid,
-   Play Store — a busca por "code editor android" importa mais que "xcoder").
-2. **Renomear o `xcoder-ide`** (projeto Kotlin) para remover o conflito de
-   atenção com o editor Android.
-3. **Renomear o app** para um nome único e memorável — custo alto (59
-   releases, deep link `xcoder://`, site, marketplace) e só vale a pena se o
-   canal F-Droid/Play não resolver a descoberta.
