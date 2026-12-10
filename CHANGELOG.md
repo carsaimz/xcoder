@@ -9,6 +9,16 @@ Entries are written in **English from 1.8.50 onward**; older entries are in Port
 <a id="english"></a>
 <a id="português"></a>
 
+## [1.8.60] - 2026-12-10
+
+### Added
+- Remove desktop (Electron) app entirely
+- Add XCoder social preview
+
+### Fixed
+- Use official XCoder logo
+
+
 ## [1.8.59] - 2026-12-08
 
 ### Fixed
